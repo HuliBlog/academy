@@ -4,7 +4,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex,nofollow">
 <meta property="og:title" content="Гермес для Дмитрия · Mg DigitAI">
-<meta property="og:description" content="Личный ИИ-ассистент финансиста в Telegram: контроль поручений, сводка по чатам, дальше отчёты из Odoo и версия для команды.">
+<meta property="og:description" content="Личный ИИ-ассистент финансиста в Telegram: сводка по чатам, контроль поручений и отчёты из Odoo. Цена за всё вместе.">
 <meta property="og:type" content="website">
 <title>Гермес для Дмитрия · Mg DigitAI</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -22,8 +22,8 @@
   .serif{font-family:'Baskervville',Georgia,serif}
   .mg{text-transform:none}
 
-  section{padding:clamp(3rem,8vh,5.5rem) clamp(18px,7vw,7rem)}
-  section > *{max-width:68rem;margin-left:auto;margin-right:auto}
+  :root{--pad:max(clamp(18px,5vw,3rem),calc((100% - 70rem)/2))}
+  section{padding:clamp(3rem,8vh,5.5rem) var(--pad)}
   section.dark{background:var(--black);color:var(--white)}
   section.light{background:var(--light)}
   section.blue{background:var(--blue);color:var(--white)}
@@ -31,21 +31,26 @@
   .kicker{font-size:.8rem;letter-spacing:.28em;text-transform:uppercase;font-weight:600;color:var(--blue);margin-bottom:1.1rem}
   .dark .kicker{color:var(--blue-soft)}
   .blue .kicker{color:#fff;opacity:.8}
-  h1{font-size:clamp(2.2rem,6.5vw,4.6rem);font-weight:600;line-height:1.06;text-transform:uppercase;letter-spacing:.02em}
+  h1{font-size:clamp(2.2rem,5.4vw,4.4rem);font-weight:600;line-height:1.06;text-transform:uppercase;letter-spacing:.02em}
   h1 span{color:var(--blue)}
   h2{font-size:clamp(1.55rem,3.8vw,2.7rem);font-weight:600;line-height:1.14;margin-bottom:1.2rem}
   h2 em{font-style:normal;color:var(--blue)}
   .dark h2 em{color:var(--blue-soft)}
-  p.lead{font-size:clamp(1.02rem,1.8vw,1.3rem);color:var(--grey);max-width:46rem;margin-left:auto;margin-right:auto}
-  section > p.lead{margin-left:auto;margin-right:auto;max-width:68rem}
+  p.lead{font-size:clamp(1.02rem,1.8vw,1.3rem);color:var(--grey);max-width:46rem}
   .dark p.lead{color:#cfcfcf}
   .blue p.lead{color:#dfe4ff}
 
   .hero{padding-top:clamp(3.5rem,11vh,7rem);padding-bottom:clamp(3rem,9vh,6rem)}
   .hero .brand{font-size:1rem;letter-spacing:.18em;font-weight:600;color:var(--blue);margin-bottom:2.2rem}
-  .hero .sub{margin-top:1.6rem;font-family:'Baskervville',Georgia,serif;font-style:italic;font-size:clamp(1.15rem,2.2vw,1.6rem);color:var(--grey);max-width:44rem;line-height:1.4;margin-left:0}
-  .hero .meta{margin-top:2.2rem;display:flex;flex-wrap:wrap;gap:.6rem 2.2rem;font-size:.82rem;letter-spacing:.14em;text-transform:uppercase;color:var(--grey)}
-  .hero .meta b{color:var(--ink);font-weight:600}
+  .hero .sub{margin-top:1.6rem;font-weight:300;font-size:clamp(1.15rem,1.9vw,1.5rem);color:var(--grey);max-width:36rem;line-height:1.45}
+  .hero-in{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(2rem,5vw,4.5rem);align-items:center}
+  @media(max-width:900px){.hero-in{grid-template-columns:1fr}}
+  .offer{background:var(--blue);color:#fff;padding:1.8rem 1.8rem 2rem}
+  .offer .tag{color:#fff}
+  .offer .price{color:#fff;font-size:clamp(2.8rem,5vw,3.8rem);margin:.2rem 0 1rem}
+  .offer ul{list-style:none}
+  .offer li{padding:.55rem 0;border-top:1px solid rgba(255,255,255,.28);font-size:1.02rem;color:#eef0ff}
+  .offer .btn{margin-top:1.3rem;display:block;text-align:center}
 
   .grid{display:grid;gap:1px;background:var(--silver);border:1px solid var(--silver);margin-top:1.6rem}
   .g2{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -77,6 +82,7 @@
   .map{margin-top:1.6rem;border-top:1px solid var(--silver)}
   .map .row{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:1.4rem;padding:1rem 0;border-bottom:1px solid var(--silver);align-items:baseline}
   .map .row div:first-child{font-size:clamp(1rem,1.6vw,1.15rem)}
+  .map .row div:first-child b{font-weight:600}
   .map .row div:last-child{font-size:.82rem;letter-spacing:.12em;text-transform:uppercase;font-weight:600;color:var(--blue)}
   .map .row.later div:last-child{color:var(--grey)}
   @media(max-width:680px){.map .row{grid-template-columns:1fr;gap:.3rem}}
@@ -112,64 +118,81 @@
   .btn.out:hover{background:var(--blue);color:#fff}
   a.inl{color:inherit;font-weight:600}
 
-  footer{padding:2rem clamp(18px,7vw,7rem) 3rem;font-size:.84rem;color:var(--grey);border-top:1px solid var(--silver)}
-  footer p{max-width:68rem;margin:0 auto}
+  footer{padding:2rem var(--pad) 3rem;font-size:.84rem;color:var(--grey);border-top:1px solid var(--silver)}
 </style>
 </head>
 <body>
 
 <section class="hero">
+  <div class="hero-in">
+  <div>
   <div class="brand"><span class="mg">Mg</span> DigitAI</div>
   <h1>Гермес<br><span>для Дмитрия</span></h1>
   <p class="sub">Личный ИИ-ассистент финансиста в Telegram. Забирает ежедневную рутину: следит за поручениями и сроками, собирает главное из чатов, готовит черновики. Внимание остаётся на стратегических задачах.</p>
-  <div class="meta"><span><b>490 €</b> личный</span><span>Запуск <b>3-5 дней</b></span><span><b>2 недели</b> сопровождения</span></div>
+  </div>
+  <aside class="offer">
+    <span class="tag">Личный Гермес под ключ</span>
+    <span class="price">1 500 €</span>
+    <ul><li>Сводка по рабочим чатам</li><li>Контроль поручений с подтверждением</li><li>Отчёты из Odoo в ваших срезах</li><li>Старт без Odoo: 490 €</li></ul>
+    <a class="btn" href="#price">Что входит в цену</a>
+  </aside>
+  </div>
 </section>
 
 <section class="light">
   <div class="kicker">Что вы назвали на созвоне 21 декабря</div>
-  <h2>Четыре задачи. Идём <em>по шагам</em>, а не всё сразу</h2>
+  <h2>Четыре задачи и <em>где решается каждая</em></h2>
   <div class="map">
-    <div class="row"><div>Контроль поручений: напомнить, отследить срок, закрыть задачу только с подтверждением из системы, а не по слову «сделано»</div><div>Шаг 1 · личный Гермес</div></div>
-    <div class="row"><div>Разбор рабочих чатов: куда направить внимание, чтобы не читать всё самому</div><div>Шаг 1 · личный Гермес</div></div>
-    <div class="row later"><div>Отчёты в разных срезах, которые собираются сами из Odoo 19, а вы только проверяете перед отправкой</div><div>Шаг 2 · отчёты из Odoo</div></div>
-    <div class="row later"><div>Сводная управленческая отчётность по группе компаний</div><div>Шаг 3 · <span class="mg">Mg</span> FinView</div></div>
+    <div class="row"><div>Разбор рабочих чатов: куда направить внимание, чтобы не читать всё самому</div><div>Личный Гермес</div></div>
+    <div class="row"><div>Контроль поручений: напомнить, отследить срок, закрыть задачу только с подтверждением из системы, а не по слову «сделано»</div><div>Личный Гермес</div></div>
+    <div class="row"><div>Отчёты в разных срезах, которые собираются сами из Odoo 19, а вы только проверяете перед отправкой</div><div>Личный Гермес под ключ</div></div>
+    <div class="row later"><div>Сводная управленческая отчётность по группе компаний</div><div><span class="mg">Mg</span> FinView · отдельно</div></div>
   </div>
   <p class="note">Сначала настраиваем ассистента под вас одного. Команду подключаем после того, как вы увидите результат на себе.</p>
 </section>
 
-<section>
-  <div class="kicker">Шаг 1</div>
-  <h2>Личный Гермес: <em>490 €</em></h2>
+<section id="price">
+  <div class="kicker">Цена</div>
+  <h2>Личный Гермес: <em>два варианта</em></h2>
   <div class="grid g2">
-    <div class="card hl">
+    <div class="card">
+      <span class="tag grey">Старт</span>
       <span class="price">490 €</span>
-      <h3>Что входит</h3>
+      <h3>Ассистент, чаты и поручения</h3>
       <ul>
         <li>Ассистент в Telegram на отдельном сервере, работает круглосуточно</li>
-        <li>Понимает голосовые сообщения</li>
-        <li>Помнит вас, ваши проекты и договорённости</li>
+        <li>Понимает голосовые, помнит ваши проекты и договорённости</li>
         <li>Утром даёт план дня, вечером показывает, что сделано и что висит</li>
         <li>Готовит черновики ответов и протоколы встреч</li>
-        <li>Один рабочий процесс, настроенный под вас</li>
+        <li>Сводка по рабочим чатам: где ждут вашего ответа, где горит срок, что можно не открывать</li>
+        <li>Контроль поручений: напоминает людям, следит за сроками, закрывает задачу только с подтверждением</li>
         <li>Запуск за 3-5 дней, две недели сопровождения</li>
       </ul>
     </div>
-    <div class="card">
-      <h3>Рабочий процесс на выбор</h3>
-      <p>В пакет входит один. Второй добавляем следующим шагом.</p>
+    <div class="card hl">
+      <span class="tag">Под ключ · всё вместе</span>
+      <span class="price">1 500 €</span>
+      <h3>Всё из «Старта» плюс отчёты из Odoo</h3>
       <ul>
-        <li><b style="color:var(--ink)">Контроль поручений.</b> Гермес ведёт список, напоминает людям, следит за сроками. Задача закрывается, когда есть подтверждение: скрин из системы или документ.</li>
-        <li><b style="color:var(--ink)">Сводка по чатам.</b> Гермес читает выбранные рабочие чаты и коротко показывает: где ждут вашего ответа, где горит срок, что можно не открывать.</li>
+        <li>Гермес подключается к Odoo и забирает данные сам</li>
+        <li>Собирает отчёты в нужных вам срезах, вы проверяете перед отправкой</li>
+        <li>Состав первых отчётов согласуем на старте</li>
+        <li>Условие: ваш тариф Odoo открывает доступ к данным по API</li>
       </ul>
     </div>
   </div>
-  <p class="note"><b>Оплачивается отдельно, напрямую поставщикам:</b> модель ИИ по тарифу провайдера и сервер (от 10 € в месяц).</p>
+  <p class="note">Обе цены разовые, это не подписка. <b>Отдельно, напрямую поставщикам, оплачиваются:</b> модель ИИ (обычно 100-200 $ в месяц) и сервер (от 10 € в месяц).</p>
+
+  <div class="map" style="margin-top:2.4rem">
+    <div class="row"><div><b>Гермес для команды.</b> Ассистент каждому, до 5 человек, общая база знаний компании, один командный процесс под ключ. Запуск за 7-10 дней, месяц сопровождения.</div><div>990 €</div></div>
+    <div class="row"><div><b><span class="mg">Mg</span> FinView.</b> Сводная управленческая отчётность по всей группе компаний. Цена действует с момента подключения ваших данных, сейчас открыт показ на учебной группе.</div><div>7 000 $ в год</div></div>
+  </div>
 </section>
 
 <section class="light">
   <div class="kicker">Для команды: в чём разница</div>
   <h2>Это не чат с ИИ. Это <em>сотрудник для задач</em></h2>
-  <p class="lead" style="margin-left:0">Настроить себе чат с нейросетью можно за полминуты. Гермес делает другую работу.</p>
+  <p class="lead">Настроить себе чат с нейросетью можно за полминуты. Гермес делает другую работу.</p>
   <div class="vs">
     <div class="h">Обычный чат с ИИ</div><div class="h b">Гермес</div>
     <div>Живёт в ноутбуке или аккаунте одного человека</div><div class="r">Живёт на сервере круглосуточно, работает с вами в Telegram</div>
@@ -195,21 +218,10 @@
 <section>
   <div class="kicker">Дальше</div>
   <h2>Следующие шаги, <em>когда будете готовы</em></h2>
-  <div class="grid g3">
+  <div class="grid g2">
     <div class="card">
-      <span class="tag">Шаг 2</span>
-      <h3>Отчёты из Odoo</h3>
-      <p>Гермес забирает данные из Odoo и собирает отчёт в нужном срезе, вы проверяете перед отправкой.</p>
-      <ul>
-        <li>Отдельный этап, в 490 € не входит</li>
-        <li>Срок и цену назовём, когда увидим вашу установку Odoo</li>
-        <li>Доступ к данным зависит от тарифа Odoo: он открыт не на всех</li>
-      </ul>
-    </div>
-    <div class="card">
-      <span class="tag">Шаг 3</span>
-      <h3><span class="mg">Mg</span> FinView</h3>
-      <p>Сводная управленческая отчётность по группе компаний.</p>
+      <span class="tag"><span class="mg">Mg</span> FinView</span>
+      <h3>Отчётность по группе компаний</h3>
       <ul>
         <li>Показ открыт уже сейчас, на учебной группе компаний</li>
         <li>Для входа нужны имя, почта и компания</li>
@@ -218,26 +230,25 @@
       <a class="btn out" href="https://finview.maizongroup.com/demo" style="margin-top:1.1rem;padding:.75rem 1.2rem">Открыть показ</a>
     </div>
     <div class="card">
-      <span class="tag grey">Шаг 4</span>
+      <span class="tag grey">Команда</span>
       <h3>Гермес для команды</h3>
-      <span class="price" style="font-size:2rem;margin-bottom:.5rem">990 €</span>
       <ul>
-        <li>Ассистент каждому, до 5 человек</li>
-        <li>Общая база знаний компании</li>
-        <li>Один командный процесс под ключ</li>
-        <li>Запуск за 7-10 дней, месяц сопровождения</li>
+        <li>Подключаем после того, как ассистент заработал у вас</li>
+        <li>У каждого свой ассистент и свой уровень доступа</li>
+        <li>База знаний компании общая</li>
+        <li>Кому из коллег интересно, покажем на отдельном созвоне</li>
       </ul>
     </div>
   </div>
 </section>
 
-<section class="blue">
+<section class="blue" id="start">
   <div class="kicker">Как стартуем</div>
   <h2>От вас три ответа</h2>
   <ul class="steps">
-    <li><span class="t">01</span><div>Какой процесс берём первым<small>Контроль поручений или сводка по чатам.</small></div></li>
+    <li><span class="t">01</span><div>Какой вариант берём<small>Старт за 490 € или под ключ за 1 500 €, вместе с отчётами из Odoo.</small></div></li>
     <li><span class="t">02</span><div>Ваш аккаунт Telegram и список рабочих чатов<small>По ним настраиваем ассистента. Срок запуска 3-5 дней считается с этого момента.</small></div></li>
-    <li><span class="t">03</span><div>Два вопроса про Odoo, чтобы оценить шаг 2<small>Какой у вас тариф и где стоит система: в облаке Odoo или на своём сервере.</small></div></li>
+    <li><span class="t">03</span><div>Два вопроса про Odoo<small>Какой у вас тариф и где стоит система: в облаке Odoo или на своём сервере.</small></div></li>
   </ul>
   <a class="btn" href="https://calendar.app.google/3YZYQWPKHxS8Xtwp9">Созвон со Стасом</a>
   <p class="note">Или напишите Стасу в Telegram, как удобнее.</p>
