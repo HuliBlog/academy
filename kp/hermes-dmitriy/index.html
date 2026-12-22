@@ -52,6 +52,12 @@ nav a{display:flex;align-items:center;min-height:44px}
 header .btn{font-size:14px;min-height:44px;padding-inline:18px;border-radius:11px;gap:14px}
 header .start-link{display:none}
 header .btn{min-width:191px}
+.btn.ghost{background:#fff;color:var(--ink);border:1px solid #cbcdd5}
+.btn.ghost:hover{border-color:var(--blue);color:var(--blue)}
+.actions{flex-wrap:wrap;row-gap:14px}
+.dockbtns{display:flex;gap:8px}
+.final .actions p{flex-basis:100%}
+.dock .tg{width:50px;min-width:50px;padding:0;justify-content:center}
 .js header:not(.past) .booking{display:none}
 .js header:not(.past) .start-link{display:inline-flex;color:var(--ink);background:white;border:1px solid #cbcdd5}
 .dock{display:none}
@@ -472,7 +478,7 @@ footer .mark{width:30px}
     <a href="#tasks">Задачи</a><a href="#day">Как работает</a><a href="#compare">Сравнение</a><a href="#price">Стоимость</a>
   </nav>
   <a class="btn start-link" href="#start">Как начать <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></a>
-  <a class="btn booking" href="https://calendar.app.google/3YZYQWPKHxS8Xtwp9">Созвон со Стасом <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#arrow"/></svg></a>
+  <a class="btn booking" href="https://calendar.app.google/3YZYQWPKHxS8Xtwp9">Записаться на встречу <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#arrow"/></svg></a>
 </header>
 <main>
 <section class="hero wrap">
@@ -485,7 +491,8 @@ footer .mark{width:30px}
       <div><strong>1 500 €</strong>Всё вместе со скидкой</div>
     </div>
     <div class="actions">
-      <a class="btn" href="https://calendar.app.google/3YZYQWPKHxS8Xtwp9">Созвон со Стасом <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#arrow"/></svg></a>
+      <a class="btn" href="https://calendar.app.google/3YZYQWPKHxS8Xtwp9">Записаться на встречу <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#arrow"/></svg></a>
+      <a class="btn ghost" href="https://t.me/michael_mg_global">Написать эксперту <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#plane"/></svg></a>
       <a class="link down" href="#price">Что входит в цену <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></a>
     </div>
   </div>
@@ -648,8 +655,9 @@ footer .mark{width:30px}
     <li class="reveal"><span>03</span><div><b>Два вопроса про учётную систему</b><p>Какая у вас система и тариф, и где она стоит: в облаке или на своём сервере.</p></div></li>
   </ol>
   <div class="actions">
-    <a class="btn" href="https://calendar.app.google/3YZYQWPKHxS8Xtwp9">Созвон со Стасом <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#arrow"/></svg></a>
-    <p>Или напишите Стасу в Telegram, какой вариант берёте.</p>
+    <a class="btn" href="https://calendar.app.google/3YZYQWPKHxS8Xtwp9">Записаться на встречу <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#arrow"/></svg></a>
+    <a class="btn ghost" href="https://t.me/michael_mg_global">Написать эксперту <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#plane"/></svg></a>
+    <p>Михаил, эксперт по внедрению ИИ, ответит на вопросы в Telegram.</p>
   </div>
 </section>
 </main>
@@ -659,7 +667,7 @@ footer .mark{width:30px}
 </footer>
 <div class="dock wrap">
   <a href="#price"><strong>490 €</strong>Базовый контур</a>
-  <a class="btn" href="https://calendar.app.google/3YZYQWPKHxS8Xtwp9">Созвон со Стасом <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#arrow"/></svg></a>
+  <div class="dockbtns"><a class="btn ghost tg" href="https://t.me/michael_mg_global" aria-label="Написать эксперту в Telegram"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#plane"/></svg></a><a class="btn" href="https://calendar.app.google/3YZYQWPKHxS8Xtwp9">Записаться <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#arrow"/></svg></a></div>
 </div>
 <script>
 (() => {
