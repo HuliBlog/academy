@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="ru"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex,nofollow">
+<meta property="og:title" content="Гермес для Дмитрия · Mg DigitAI">
+<meta property="og:description" content="Личный ИИ-ассистент финансиста в Telegram: контроль поручений, сводка по чатам, дальше отчёты из Odoo и версия для команды.">
+<meta property="og:type" content="website">
+<title>Гермес для Дмитрия · Mg DigitAI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Baskervville:ital@0;1&amp;family=Jost:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+  :root{
+    color-scheme:light;
+    --blue:#001AFF; --blue-soft:#8c97ff; --black:#121212; --ink:#1c1c1c;
+    --grey:#666; --silver:#d9d9d9; --light:#f6f5f5; --white:#ffffff;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+  body{font-family:'Jost',Arial,sans-serif;color:var(--ink);background:var(--white);-webkit-font-smoothing:antialiased;line-height:1.5}
+  .serif{font-family:'Baskervville',Georgia,serif}
+  .mg{text-transform:none}
+
+  section{padding:clamp(3rem,8vh,5.5rem) clamp(18px,7vw,7rem)}
+  section > *{max-width:68rem;margin-left:auto;margin-right:auto}
+  section.dark{background:var(--black);color:var(--white)}
+  section.light{background:var(--light)}
+  section.blue{background:var(--blue);color:var(--white)}
+
+  .kicker{font-size:.8rem;letter-spacing:.28em;text-transform:uppercase;font-weight:600;color:var(--blue);margin-bottom:1.1rem}
+  .dark .kicker{color:var(--blue-soft)}
+  .blue .kicker{color:#fff;opacity:.8}
+  h1{font-size:clamp(2.2rem,6.5vw,4.6rem);font-weight:600;line-height:1.06;text-transform:uppercase;letter-spacing:.02em}
+  h1 span{color:var(--blue)}
+  h2{font-size:clamp(1.55rem,3.8vw,2.7rem);font-weight:600;line-height:1.14;margin-bottom:1.2rem}
+  h2 em{font-style:normal;color:var(--blue)}
+  .dark h2 em{color:var(--blue-soft)}
+  p.lead{font-size:clamp(1.02rem,1.8vw,1.3rem);color:var(--grey);max-width:46rem;margin-left:auto;margin-right:auto}
+  section > p.lead{margin-left:auto;margin-right:auto;max-width:68rem}
+  .dark p.lead{color:#cfcfcf}
+  .blue p.lead{color:#dfe4ff}
+
+  .hero{padding-top:clamp(3.5rem,11vh,7rem);padding-bottom:clamp(3rem,9vh,6rem)}
+  .hero .brand{font-size:1rem;letter-spacing:.18em;font-weight:600;color:var(--blue);margin-bottom:2.2rem}
+  .hero .sub{margin-top:1.6rem;font-family:'Baskervville',Georgia,serif;font-style:italic;font-size:clamp(1.15rem,2.2vw,1.6rem);color:var(--grey);max-width:44rem;line-height:1.4;margin-left:0}
+  .hero .meta{margin-top:2.2rem;display:flex;flex-wrap:wrap;gap:.6rem 2.2rem;font-size:.82rem;letter-spacing:.14em;text-transform:uppercase;color:var(--grey)}
+  .hero .meta b{color:var(--ink);font-weight:600}
+
+  .grid{display:grid;gap:1px;background:var(--silver);border:1px solid var(--silver);margin-top:1.6rem}
+  .g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+  @media(max-width:820px){.g3{grid-template-columns:1fr}}
+  @media(max-width:680px){.g2{grid-template-columns:1fr}}
+  .card{background:var(--white);padding:1.4rem 1.4rem 1.5rem}
+  .dark .grid{background:#2c2c2c;border-color:#2c2c2c}
+  .dark .card{background:var(--black)}
+  .card h3{font-size:1.02rem;font-weight:600;margin-bottom:.45rem;letter-spacing:.05em;text-transform:uppercase}
+  .card p{font-size:1rem;color:var(--grey)}
+  .dark .card p{color:#b5b5b5}
+  .card .n{font-family:'Baskervville',Georgia,serif;font-size:1.7rem;color:var(--blue);display:block;margin-bottom:.5rem;line-height:1}
+  .dark .card .n{color:var(--blue-soft)}
+  .card ul{list-style:none;margin-top:.5rem}
+  .card li{font-size:1rem;color:var(--grey);padding:.24rem 0 .24rem 1.1rem;position:relative}
+  .card li::before{content:"";position:absolute;left:0;top:.78em;width:.45rem;height:1px;background:var(--blue)}
+  .card.hl{background:var(--blue);color:#fff}
+  .card.hl h3{color:#fff}
+  .card.hl p,.card.hl li{color:#dfe4ff}
+  .card.hl li::before{background:#fff}
+  .price{font-family:'Baskervville',Georgia,serif;font-size:clamp(2.2rem,4.5vw,3.2rem);color:var(--blue);line-height:1;display:block;margin:.2rem 0 .8rem}
+  .card.hl .price{color:#fff}
+  .tag{display:inline-block;font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;font-weight:600;padding:.25rem .65rem;margin-bottom:.7rem;border:1px solid currentColor;color:var(--blue)}
+  .tag.grey{color:var(--grey)}
+  .card.hl .tag{color:#fff}
+
+  /* таблица "задача - где решается" */
+  .map{margin-top:1.6rem;border-top:1px solid var(--silver)}
+  .map .row{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:1.4rem;padding:1rem 0;border-bottom:1px solid var(--silver);align-items:baseline}
+  .map .row div:first-child{font-size:clamp(1rem,1.6vw,1.15rem)}
+  .map .row div:last-child{font-size:.82rem;letter-spacing:.12em;text-transform:uppercase;font-weight:600;color:var(--blue)}
+  .map .row.later div:last-child{color:var(--grey)}
+  @media(max-width:680px){.map .row{grid-template-columns:1fr;gap:.3rem}}
+
+  .vs{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--silver);border:1px solid var(--silver);margin-top:1.6rem}
+  .vs div{background:var(--white);padding:.8rem 1.2rem;font-size:1rem;color:var(--grey)}
+  .vs .h{font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;font-weight:600;color:var(--ink)}
+  .vs .h.b{color:var(--blue)}
+  .vs .r{color:var(--ink)}
+  @media(max-width:680px){.vs div{padding:.65rem .8rem;font-size:.94rem}}
+
+  ul.steps{list-style:none;margin-top:1.4rem}
+  ul.steps li{padding:1rem 0;border-bottom:1px solid var(--silver);font-size:clamp(1rem,1.7vw,1.2rem);display:flex;gap:1.2rem;align-items:baseline}
+  .dark ul.steps li{border-color:#2c2c2c}
+  .blue ul.steps li{border-color:rgba(255,255,255,.25)}
+  ul.steps .t{font-family:'Baskervville',Georgia,serif;color:var(--blue);min-width:2.2rem;font-size:1.1em;flex-shrink:0}
+  .dark ul.steps .t{color:var(--blue-soft)}
+  .blue ul.steps .t{color:#fff;opacity:.85}
+  ul.steps small{display:block;color:var(--grey);font-size:.84em;margin-top:.2rem}
+  .dark ul.steps small{color:#a5a5a5}
+  .blue ul.steps small{color:#cdd3ff}
+
+  .note{margin-top:1.3rem;font-size:.95rem;color:var(--grey)}
+  .note b{color:var(--ink)}
+  .dark .note{color:#b5b5b5}
+  .dark .note b{color:#fff}
+  .blue .note{color:#dfe4ff}
+  .blue .note b{color:#fff}
+
+  .btn{display:inline-block;margin-top:1.8rem;padding:1rem 1.8rem;background:#fff;color:var(--blue);font-weight:600;letter-spacing:.14em;text-transform:uppercase;font-size:.88rem;text-decoration:none;border:1px solid #fff}
+  .btn:hover{background:transparent;color:#fff}
+  .btn.out{background:transparent;color:var(--blue);border-color:var(--blue)}
+  .btn.out:hover{background:var(--blue);color:#fff}
+  a.inl{color:inherit;font-weight:600}
+
+  footer{padding:2rem clamp(18px,7vw,7rem) 3rem;font-size:.84rem;color:var(--grey);border-top:1px solid var(--silver)}
+  footer p{max-width:68rem;margin:0 auto}
+</style>
+</head>
+<body>
+
+<section class="hero">
+  <div class="brand"><span class="mg">Mg</span> DigitAI</div>
+  <h1>Гермес<br><span>для Дмитрия</span></h1>
+  <p class="sub">Личный ИИ-ассистент финансиста в Telegram. Забирает ежедневную рутину: следит за поручениями и сроками, собирает главное из чатов, готовит черновики. Внимание остаётся на стратегических задачах.</p>
+  <div class="meta"><span><b>490 €</b> личный</span><span>Запуск <b>3-5 дней</b></span><span><b>2 недели</b> сопровождения</span></div>
+</section>
+
+<section class="light">
+  <div class="kicker">Что вы назвали на созвоне 21 декабря</div>
+  <h2>Четыре задачи. Идём <em>по шагам</em>, а не всё сразу</h2>
+  <div class="map">
+    <div class="row"><div>Контроль поручений: напомнить, отследить срок, закрыть задачу только с подтверждением из системы, а не по слову «сделано»</div><div>Шаг 1 · личный Гермес</div></div>
+    <div class="row"><div>Разбор рабочих чатов: куда направить внимание, чтобы не читать всё самому</div><div>Шаг 1 · личный Гермес</div></div>
+    <div class="row later"><div>Отчёты в разных срезах, которые собираются сами из Odoo 19, а вы только проверяете перед отправкой</div><div>Шаг 2 · отчёты из Odoo</div></div>
+    <div class="row later"><div>Сводная управленческая отчётность по группе компаний</div><div>Шаг 3 · <span class="mg">Mg</span> FinView</div></div>
+  </div>
+  <p class="note">Сначала настраиваем ассистента под вас одного. Команду подключаем после того, как вы увидите результат на себе.</p>
+</section>
+
+<section>
+  <div class="kicker">Шаг 1</div>
+  <h2>Личный Гермес: <em>490 €</em></h2>
+  <div class="grid g2">
+    <div class="card hl">
+      <span class="price">490 €</span>
+      <h3>Что входит</h3>
+      <ul>
+        <li>Ассистент в Telegram на отдельном сервере, работает круглосуточно</li>
+        <li>Понимает голосовые сообщения</li>
+        <li>Помнит вас, ваши проекты и договорённости</li>
+        <li>Утром даёт план дня, вечером показывает, что сделано и что висит</li>
+        <li>Готовит черновики ответов и протоколы встреч</li>
+        <li>Один рабочий процесс, настроенный под вас</li>
+        <li>Запуск за 3-5 дней, две недели сопровождения</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Рабочий процесс на выбор</h3>
+      <p>В пакет входит один. Второй добавляем следующим шагом.</p>
+      <ul>
+        <li><b style="color:var(--ink)">Контроль поручений.</b> Гермес ведёт список, напоминает людям, следит за сроками. Задача закрывается, когда есть подтверждение: скрин из системы или документ.</li>
+        <li><b style="color:var(--ink)">Сводка по чатам.</b> Гермес читает выбранные рабочие чаты и коротко показывает: где ждут вашего ответа, где горит срок, что можно не открывать.</li>
+      </ul>
+    </div>
+  </div>
+  <p class="note"><b>Оплачивается отдельно, напрямую поставщикам:</b> модель ИИ по тарифу провайдера и сервер (от 10 € в месяц).</p>
+</section>
+
+<section class="light">
+  <div class="kicker">Для команды: в чём разница</div>
+  <h2>Это не чат с ИИ. Это <em>сотрудник для задач</em></h2>
+  <p class="lead" style="margin-left:0">Настроить себе чат с нейросетью можно за полминуты. Гермес делает другую работу.</p>
+  <div class="vs">
+    <div class="h">Обычный чат с ИИ</div><div class="h b">Гермес</div>
+    <div>Живёт в ноутбуке или аккаунте одного человека</div><div class="r">Живёт на сервере круглосуточно, работает с вами в Telegram</div>
+    <div>Ждёт, пока вы спросите</div><div class="r">Приходит сам, по расписанию: утренний план, напоминания, вечерний итог</div>
+    <div>Каждый раз объясняете всё заново</div><div class="r">Помнит проекты и договорённости, после сложной задачи записывает себе навык</div>
+    <div>Привязан к одному поставщику ИИ</div><div class="r">Работает с разными моделями, модель меняется одной командой</div>
+    <div>Один человек, одна память</div><div class="r">У каждого сотрудника свой ассистент, база знаний компании общая</div>
+  </div>
+  <p class="note">Мы сами работаем на Гермесе с сентября 2026 года. Один из наших ассистентов собирает заявки из 52 чатов. Гермес собран на открытом движке Hermes Agent (Nous Research, лицензия MIT), мы настраиваем его под ваши задачи и сопровождаем запуск.</p>
+</section>
+
+<section class="dark">
+  <div class="kicker">Данные и безопасность</div>
+  <h2>Ваши данные остаются <em>у вас</em></h2>
+  <div class="grid g2">
+    <div class="card"><span class="n">01</span><h3>Свой сервер</h3><p>Ассистент работает на отдельном сервере в Германии. Сервер и модель вы оплачиваете напрямую, без нас как посредника.</p></div>
+    <div class="card"><span class="n">02</span><h3>Не зависит от одной нейросети</h3><p>Для вас ставим модель DeepSeek: она работает там, где вы находитесь. Поставщика можно сменить, память и настройки остаются на сервере.</p></div>
+    <div class="card"><span class="n">03</span><h3>Наружу только после «да»</h3><p>Сообщения людям ассистент сначала показывает вам и отправляет после вашего подтверждения.</p></div>
+    <div class="card"><span class="n">04</span><h3>Слушает только вас</h3><p>Бот отвечает только разрешённым аккаунтам Telegram. Перед сдачей проверяем его на ваших задачах.</p></div>
+  </div>
+</section>
+
+<section>
+  <div class="kicker">Дальше</div>
+  <h2>Следующие шаги, <em>когда будете готовы</em></h2>
+  <div class="grid g3">
+    <div class="card">
+      <span class="tag">Шаг 2</span>
+      <h3>Отчёты из Odoo</h3>
+      <p>Гермес забирает данные из Odoo и собирает отчёт в нужном срезе, вы проверяете перед отправкой.</p>
+      <ul>
+        <li>Отдельный этап, в 490 € не входит</li>
+        <li>Срок и цену назовём, когда увидим вашу установку Odoo</li>
+        <li>Доступ к данным зависит от тарифа Odoo: он открыт не на всех</li>
+      </ul>
+    </div>
+    <div class="card">
+      <span class="tag">Шаг 3</span>
+      <h3><span class="mg">Mg</span> FinView</h3>
+      <p>Сводная управленческая отчётность по группе компаний.</p>
+      <ul>
+        <li>Показ открыт уже сейчас, на учебной группе компаний</li>
+        <li>Для входа нужны имя, почта и компания</li>
+        <li>Подключение к вашим данным обсуждаем после того, как посмотрите</li>
+      </ul>
+      <a class="btn out" href="https://finview.maizongroup.com/demo" style="margin-top:1.1rem;padding:.75rem 1.2rem">Открыть показ</a>
+    </div>
+    <div class="card">
+      <span class="tag grey">Шаг 4</span>
+      <h3>Гермес для команды</h3>
+      <span class="price" style="font-size:2rem;margin-bottom:.5rem">990 €</span>
+      <ul>
+        <li>Ассистент каждому, до 5 человек</li>
+        <li>Общая база знаний компании</li>
+        <li>Один командный процесс под ключ</li>
+        <li>Запуск за 7-10 дней, месяц сопровождения</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="blue">
+  <div class="kicker">Как стартуем</div>
+  <h2>От вас три ответа</h2>
+  <ul class="steps">
+    <li><span class="t">01</span><div>Какой процесс берём первым<small>Контроль поручений или сводка по чатам.</small></div></li>
+    <li><span class="t">02</span><div>Ваш аккаунт Telegram и список рабочих чатов<small>По ним настраиваем ассистента. Срок запуска 3-5 дней считается с этого момента.</small></div></li>
+    <li><span class="t">03</span><div>Два вопроса про Odoo, чтобы оценить шаг 2<small>Какой у вас тариф и где стоит система: в облаке Odoo или на своём сервере.</small></div></li>
+  </ul>
+  <a class="btn" href="https://calendar.app.google/3YZYQWPKHxS8Xtwp9">Созвон со Стасом</a>
+  <p class="note">Или напишите Стасу в Telegram, как удобнее.</p>
+</section>
+
+<footer>
+  <p><span class="mg">Mg</span> DigitAI · предложение подготовлено по итогам созвона 21.12.2026, данные на 22.12.2026. Цены в евро. Не является публичной офертой.</p>
+</footer>
+
+</body></html>
