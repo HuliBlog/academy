@@ -1,261 +1,723 @@
-<!DOCTYPE html>
-<html lang="ru"><head>
+<!doctype html>
+<html lang="ru">
+<head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
-<meta property="og:title" content="Гермес для Дмитрия · Mg DigitAI">
-<meta property="og:description" content="Личный ИИ-ассистент финансиста в Telegram: сводка по чатам, контроль поручений и отчёты из Odoo. Цена за всё вместе.">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:title" content="ИИ Контур для финансиста · Mg DigitAI">
+<meta property="og:description" content="Личный ИИ-ассистент финансиста в Telegram: сводка по чатам и контроль поручений за 490 €. Отчёты из учётной системы и команда отдельными блоками, всё вместе 1 500 €.">
 <meta property="og:type" content="website">
-<title>Гермес для Дмитрия · Mg DigitAI</title>
+<title>ИИ Контур для финансиста · Mg DigitAI</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
-<link href="https://fonts.googleapis.com/css2?family=Baskervville:ital@0;1&amp;family=Jost:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400..750&amp;display=swap">
 <style>
-  :root{
-    color-scheme:light;
-    --blue:#001AFF; --blue-soft:#8c97ff; --black:#121212; --ink:#1c1c1c;
-    --grey:#666; --silver:#d9d9d9; --light:#f6f5f5; --white:#ffffff;
-  }
-  *{margin:0;padding:0;box-sizing:border-box}
-  html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
-  body{font-family:'Jost',Arial,sans-serif;color:var(--ink);background:var(--white);-webkit-font-smoothing:antialiased;line-height:1.5}
-  .serif{font-family:'Baskervville',Georgia,serif}
-  .mg{text-transform:none}
-
-  :root{--pad:max(clamp(18px,5vw,3rem),calc((100% - 70rem)/2))}
-  section{padding:clamp(3rem,8vh,5.5rem) var(--pad)}
-  section.dark{background:var(--black);color:var(--white)}
-  section.light{background:var(--light)}
-  section.blue{background:var(--blue);color:var(--white)}
-
-  .kicker{font-size:.8rem;letter-spacing:.28em;text-transform:uppercase;font-weight:600;color:var(--blue);margin-bottom:1.1rem}
-  .dark .kicker{color:var(--blue-soft)}
-  .blue .kicker{color:#fff;opacity:.8}
-  h1{font-size:clamp(2.2rem,5.4vw,4.4rem);font-weight:600;line-height:1.06;text-transform:uppercase;letter-spacing:.02em}
-  h1 span{color:var(--blue)}
-  h2{font-size:clamp(1.55rem,3.8vw,2.7rem);font-weight:600;line-height:1.14;margin-bottom:1.2rem}
-  h2 em{font-style:normal;color:var(--blue)}
-  .dark h2 em{color:var(--blue-soft)}
-  p.lead{font-size:clamp(1.02rem,1.8vw,1.3rem);color:var(--grey);max-width:46rem}
-  .dark p.lead{color:#cfcfcf}
-  .blue p.lead{color:#dfe4ff}
-
-  .hero{padding-top:clamp(3.5rem,11vh,7rem);padding-bottom:clamp(3rem,9vh,6rem)}
-  .hero .brand{font-size:1rem;letter-spacing:.18em;font-weight:600;color:var(--blue);margin-bottom:2.2rem}
-  .hero .sub{margin-top:1.6rem;font-weight:300;font-size:clamp(1.15rem,1.9vw,1.5rem);color:var(--grey);max-width:36rem;line-height:1.45}
-  .hero-in{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(2rem,5vw,4.5rem);align-items:center}
-  @media(max-width:900px){.hero-in{grid-template-columns:1fr}}
-  .offer{background:var(--blue);color:#fff;padding:1.8rem 1.8rem 2rem}
-  .offer .tag{color:#fff}
-  .offer .price{color:#fff;font-size:clamp(2.8rem,5vw,3.8rem);margin:.2rem 0 1rem}
-  .offer ul{list-style:none}
-  .offer li{padding:.55rem 0;border-top:1px solid rgba(255,255,255,.28);font-size:1.02rem;color:#eef0ff}
-  .offer .btn{margin-top:1.3rem;display:block;text-align:center}
-
-  .grid{display:grid;gap:1px;background:var(--silver);border:1px solid var(--silver);margin-top:1.6rem}
-  .g2{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .g3{grid-template-columns:repeat(3,minmax(0,1fr))}
-  @media(max-width:820px){.g3{grid-template-columns:1fr}}
-  @media(max-width:680px){.g2{grid-template-columns:1fr}}
-  .card{background:var(--white);padding:1.4rem 1.4rem 1.5rem}
-  .dark .grid{background:#2c2c2c;border-color:#2c2c2c}
-  .dark .card{background:var(--black)}
-  .card h3{font-size:1.02rem;font-weight:600;margin-bottom:.45rem;letter-spacing:.05em;text-transform:uppercase}
-  .card p{font-size:1rem;color:var(--grey)}
-  .dark .card p{color:#b5b5b5}
-  .card .n{font-family:'Baskervville',Georgia,serif;font-size:1.7rem;color:var(--blue);display:block;margin-bottom:.5rem;line-height:1}
-  .dark .card .n{color:var(--blue-soft)}
-  .card ul{list-style:none;margin-top:.5rem}
-  .card li{font-size:1rem;color:var(--grey);padding:.24rem 0 .24rem 1.1rem;position:relative}
-  .card li::before{content:"";position:absolute;left:0;top:.78em;width:.45rem;height:1px;background:var(--blue)}
-  .card.hl{background:var(--blue);color:#fff}
-  .card.hl h3{color:#fff}
-  .card.hl p,.card.hl li{color:#dfe4ff}
-  .card.hl li::before{background:#fff}
-  .price{font-family:'Baskervville',Georgia,serif;font-size:clamp(2.2rem,4.5vw,3.2rem);color:var(--blue);line-height:1;display:block;margin:.2rem 0 .8rem}
-  .card.hl .price{color:#fff}
-  .tag{display:inline-block;font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;font-weight:600;padding:.25rem .65rem;margin-bottom:.7rem;border:1px solid currentColor;color:var(--blue)}
-  .tag.grey{color:var(--grey)}
-  .card.hl .tag{color:#fff}
-
-  /* таблица "задача - где решается" */
-  .map{margin-top:1.6rem;border-top:1px solid var(--silver)}
-  .map .row{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:1.4rem;padding:1rem 0;border-bottom:1px solid var(--silver);align-items:baseline}
-  .map .row div:first-child{font-size:clamp(1rem,1.6vw,1.15rem)}
-  .map .row div:first-child b{font-weight:600}
-  .map .row div:last-child{font-size:.82rem;letter-spacing:.12em;text-transform:uppercase;font-weight:600;color:var(--blue)}
-  .map .row.later div:last-child{color:var(--grey)}
-  @media(max-width:680px){.map .row{grid-template-columns:1fr;gap:.3rem}}
-
-  .vs{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--silver);border:1px solid var(--silver);margin-top:1.6rem}
-  .vs div{background:var(--white);padding:.8rem 1.2rem;font-size:1rem;color:var(--grey)}
-  .vs .h{font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;font-weight:600;color:var(--ink)}
-  .vs .h.b{color:var(--blue)}
-  .vs .r{color:var(--ink)}
-  @media(max-width:680px){.vs div{padding:.65rem .8rem;font-size:.94rem}}
-
-  ul.steps{list-style:none;margin-top:1.4rem}
-  ul.steps li{padding:1rem 0;border-bottom:1px solid var(--silver);font-size:clamp(1rem,1.7vw,1.2rem);display:flex;gap:1.2rem;align-items:baseline}
-  .dark ul.steps li{border-color:#2c2c2c}
-  .blue ul.steps li{border-color:rgba(255,255,255,.25)}
-  ul.steps .t{font-family:'Baskervville',Georgia,serif;color:var(--blue);min-width:2.2rem;font-size:1.1em;flex-shrink:0}
-  .dark ul.steps .t{color:var(--blue-soft)}
-  .blue ul.steps .t{color:#fff;opacity:.85}
-  ul.steps small{display:block;color:var(--grey);font-size:.84em;margin-top:.2rem}
-  .dark ul.steps small{color:#a5a5a5}
-  .blue ul.steps small{color:#cdd3ff}
-
-  .note{margin-top:1.3rem;font-size:.95rem;color:var(--grey)}
-  .note b{color:var(--ink)}
-  .dark .note{color:#b5b5b5}
-  .dark .note b{color:#fff}
-  .blue .note{color:#dfe4ff}
-  .blue .note b{color:#fff}
-
-  .btn{display:inline-block;margin-top:1.8rem;padding:1rem 1.8rem;background:#fff;color:var(--blue);font-weight:600;letter-spacing:.14em;text-transform:uppercase;font-size:.88rem;text-decoration:none;border:1px solid #fff}
-  .btn:hover{background:transparent;color:#fff}
-  .btn.out{background:transparent;color:var(--blue);border-color:var(--blue)}
-  .btn.out:hover{background:var(--blue);color:#fff}
-  a.inl{color:inherit;font-weight:600}
-
-  footer{padding:2rem var(--pad) 3rem;font-size:.84rem;color:var(--grey);border-top:1px solid var(--silver)}
+:root{--blue:#001aff;--ink:#121212;--muted:#595c66;--paper:#f6f5f5;--line:#dedfe4;--gutter:max(5vw, (100% - 1184px)/2);--bar:76px;color-scheme:light;scroll-padding-top:var(--bar);-webkit-text-size-adjust:100%}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font:400 17px/1.5 Onest,Arial,sans-serif;letter-spacing:-.018em;color:var(--ink);background:white;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+a:focus-visible{outline:3px solid currentColor;outline-offset:4px;box-shadow:0 0 0 5px white,0 0 0 8px var(--blue)}
+ul,ol{list-style:none}
+b,strong{font-weight:620}
+svg{display:block}
+.ic{width:1.28em;height:1.28em;flex:none;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.wrap{padding-inline:var(--gutter)}
+.block{padding-block:clamp(72px,7vw,106px)}
+.soft{background:var(--paper)}
+.label{display:flex;align-items:center;gap:12px;color:var(--blue);font-size:13px;font-weight:620;letter-spacing:.085em;text-transform:uppercase;margin-bottom:22px}
+.label:before{content:"";width:30px;height:2px;background:currentColor}
+h1,h2,h3{font-weight:600;letter-spacing:-.05em;line-height:1.06;text-wrap:balance}
+h1{font-size:clamp(44px,5vw,68px);letter-spacing:-.058em;line-height:1.045}
+h1 span{display:block}
+h2{font-size:clamp(36px,3.8vw,52px);margin-bottom:44px}
+h3{font-size:23px;letter-spacing:-.035em;line-height:1.2}
+em{font-style:normal;color:var(--blue)}
+.btn,.link{display:inline-flex;align-items:center;justify-content:center;min-height:48px;gap:12px;font-size:16px;line-height:1.25;font-weight:570;letter-spacing:-.018em}
+.btn{padding:0 24px;min-height:58px;background:var(--blue);color:white;border-radius:13px;gap:22px}
+.btn,.link,.btn .ic,.link .ic,article,nav a{transition:transform .18s,opacity .18s}
+.link{color:var(--blue);gap:8px}
+@media(hover:hover){
+.btn:hover,article:hover{transform:translateY(-3px)}
+.btn:hover .ic,.link:hover .ic{transform:translate(2px,-2px)}
+.link.down:hover .ic{transform:translateY(3px)}
+nav a:hover,.link:hover{color:var(--blue);text-decoration:underline;text-underline-offset:5px}
+}
+.btn:active,.link:active{transform:scale(.97)}
+.brand{display:inline-flex;align-items:center;gap:9px;font-weight:700;font-size:23px;letter-spacing:-.055em;white-space:nowrap;text-transform:none}
+.mark{width:37px;height:30px;fill:var(--blue)}
+header{display:flex;align-items:center;justify-content:space-between;height:var(--bar);position:sticky;top:0;z-index:5;background:rgba(255,255,255,.97);border-bottom:1px solid #e8e9ed}
+nav{display:flex;gap:clamp(22px,3vw,48px);font-size:15px;font-weight:500}
+nav a{display:flex;align-items:center;min-height:44px}
+header .btn{font-size:14px;min-height:44px;padding-inline:18px;border-radius:11px;gap:14px}
+header .start-link{display:none}
+header .btn{min-width:191px}
+.js header:not(.past) .booking{display:none}
+.js header:not(.past) .start-link{display:inline-flex;color:var(--ink);background:white;border:1px solid #cbcdd5}
+.dock{display:none}
+.hero{display:grid;grid-template-columns:53% 47%;align-items:center;padding-block:clamp(56px,5.6vw,86px) clamp(60px,6.1vw,94px);overflow:clip}
+.intro{position:relative;z-index:1}
+.intro>p{max-width:510px;margin-top:24px;color:var(--muted);font-size:clamp(17px,1.42vw,20px);line-height:1.48}
+.quotes,.actions{display:flex;align-items:center}
+.quotes{margin:34px 0 28px;gap:26px}
+.quotes div{display:grid;gap:5px;font-size:15px;color:var(--muted)}
+.quotes div+div{padding-left:26px;border-left:1px solid var(--line)}
+.quotes strong{font-size:38px;letter-spacing:-.055em;line-height:1.05;color:var(--ink)}
+.quotes div:first-child strong{color:var(--blue);min-width:3.3em}
+.actions{gap:28px}
+.down{color:var(--ink);font-size:15px}
+.art{position:relative;aspect-ratio:1;isolation:isolate;pointer-events:none}
+.orbit{width:116%;height:116%;position:absolute;inset:-8%;z-index:-1;overflow:visible;color:var(--blue)}
+.ping{position:absolute;background:rgba(255,255,255,.99);border-radius:20px;box-shadow:0 17px 45px #182f8220,0 3px 8px #0812410b,inset 0 0 0 1px #eaecf5;display:flex;gap:15px;align-items:flex-start;padding:21px 23px;width:345px;font-size:16px;line-height:1.38;letter-spacing:-.018em}
+.ping.one{top:26%;left:3%}
+.ping.two{top:55%;right:0;width:318px}
+.ping b{display:block;margin-bottom:4px;font-weight:650;letter-spacing:-.03em}
+.avatar{display:grid;place-items:center;flex:none;border-radius:50%;width:44px;height:44px;background:var(--blue);color:#fff;font-size:19px}
+.avatar .ic{stroke-width:1.8}
+.two .avatar{background:#edf0ff;color:var(--blue)}
+.ping .meta{position:absolute;right:21px;top:24px;font-size:12px;color:var(--muted)}
+.task{display:grid;grid-template-columns:60px 1fr 250px;align-items:center;gap:24px;border-top:1px solid #d8d8dc;padding-block:26px}
+.task .box,.safety .ic{color:var(--blue);font-size:21px}
+.box{width:54px;height:54px;border-radius:15px;background:white;display:grid;place-items:center}
+.task p,.safety p,.extra p{color:var(--muted);margin-top:7px;max-width:660px}
+.task strong{font-size:16px;color:var(--blue)}
+.task:last-child strong{color:var(--ink)}
+.tail{border-top:1px solid #d8d8dc;padding-top:24px;font-size:16px;color:var(--muted)}
+.day{background:var(--ink);color:white;display:grid;grid-template-columns:43% 50%;justify-content:space-between;align-items:center}
+.day .label,.day em{color:#a7b2ff}
+.day h2{margin-bottom:26px}
+.day p{color:#cdced3;max-width:390px;font-size:19px}
+.chat{border:1px solid #ffffff20;background:#1e1f24;border-radius:26px;overflow:hidden}
+.chathead{display:flex;gap:13px;align-items:center;padding:18px 26px;background:#28292f}
+.chathead small{display:block;font-size:13px;color:#c5c6cf}
+.chathead>.ic{margin-left:auto;color:#c5c6cf}
+.bubbles{padding:26px;display:grid;gap:13px}
+.message{position:relative}
+.bubble{padding:14px 18px;font-size:16px;line-height:1.4;border-radius:17px 17px 17px 3px;background:white;color:var(--ink);width:fit-content;max-width:94%}
+.bubble b{display:block;color:var(--blue);font-size:14px;margin-bottom:4px}
+.typing{display:none;position:absolute;top:0;left:0;padding:12px 18px;background:#34353b;font-size:14px;border-radius:16px 16px 16px 3px}
+table{width:100%;border-spacing:0;text-align:left;table-layout:fixed;border-bottom:1px solid var(--line)}
+th,td{padding:21px 30px;border-top:1px solid var(--line);vertical-align:middle}
+th{font-size:21px;font-weight:620;letter-spacing:-.035em}
+th:first-child,td:first-child{width:44%;padding-left:0;color:var(--muted)}
+th+th{background:var(--blue);color:white;border-radius:16px 16px 0 0;border-color:var(--blue)}
+td+td{background:#f4f6ff;font-weight:520;position:relative;isolation:isolate}
+td+td:before{content:"";position:absolute;inset:0;background:#e8ebff;z-index:-1}
+td div,th div{display:flex;gap:16px;align-items:center}
+td .ic{color:var(--blue)}
+.proof{display:grid;grid-template-columns:1fr 1fr;gap:5%;margin-top:30px;font-size:16px;color:var(--muted)}
+.proof b{color:var(--ink)}
+.plans,.safety{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.plans{padding-top:10px}
+.plans.solo{grid-template-columns:1fr}
+.plans.bundle{margin-top:44px}
+.bundle .primary{top:0}
+.features.two{grid-template-columns:1fr 1fr;column-gap:36px}
+.price s{font-size:.42em;font-weight:500;letter-spacing:-.03em;opacity:.72;margin-left:.35em;white-space:nowrap}
+.extras+.plans{padding-top:0}
+.plans+.extras{margin-top:52px}
+article{border-radius:24px;background:#fff;padding:clamp(26px,3vw,42px);display:flex;flex-direction:column;position:relative;isolation:isolate;overflow:hidden}
+.planhead{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.planhead span{font-size:13px;font-weight:550;letter-spacing:0;border:1px solid #ffffff80;border-radius:30px;padding:5px 12px}
+.price{font-size:clamp(50px,4.6vw,66px);letter-spacing:-.065em;font-weight:600;line-height:1.08;margin:20px 0 10px}
+.subtitle{font-size:19px;font-weight:550;line-height:1.32}
+.features{border-top:1px solid #12121221;display:grid;gap:12px;margin:24px 0;padding-top:24px;font-size:16px}
+.features li{display:flex;gap:12px}
+.features .ic{color:var(--blue);margin-top:2px}
+.primary{background:var(--blue);color:white;top:-10px}
+.primary .features{border-color:#ffffff50}
+.primary .features .ic{color:white}
+.primary:before{content:"";position:absolute;inset:-30%;background:radial-gradient(ellipse at 70% 76%,#788bff77,transparent 42%);z-index:-1}
+.primary .btn{background:white;color:var(--blue);margin-top:auto;align-self:flex-start;min-height:50px}
+.condition{padding:18px 20px;font-size:16px;margin-bottom:24px;border-radius:14px;background:rgba(0,0,85,.26)}
+.costs{display:flex;align-items:center;gap:28px;margin-block:24px 52px;font-size:18px}
+.costs b:nth-of-type(n+2){white-space:nowrap}
+.costs>.ic{color:var(--blue);font-size:25px}
+.extras h3{margin-bottom:24px;font-size:28px}
+.extra{display:grid;grid-template-columns:1fr 220px;gap:32px;padding:26px 0;border-top:1px solid #d7d8de}
+.extra:last-child{padding-bottom:0}
+.extra h4,.extra strong{font-size:21px;font-weight:620;letter-spacing:-.035em}
+.extra strong{justify-self:end}
+.extra p{max-width:780px}
+.extra .link{margin-top:8px}
+.safety{gap:40px 68px}
+.safety li{border-top:1px solid var(--line);padding-top:26px}
+.safety .ic{margin-bottom:21px}
+.final{background:var(--blue);color:white;position:relative;isolation:isolate;overflow:clip}
+.final .label,.final .btn{color:white}
+.final h2{margin-bottom:34px}
+.steps{max-width:740px}
+.steps li{display:flex;align-items:baseline;gap:32px;padding:21px 0;border-top:1px solid #ffffff52}
+.steps span{font-size:15px;font-weight:550}
+.steps b{font-size:21px;letter-spacing:-.035em}
+.steps p{margin-top:5px;color:#eef0ff}
+.final .actions{margin-top:24px;font-size:16px}
+.final .btn{background:white;color:var(--blue)}
+.final .orbit{inset:auto auto -190px calc(50% + 240px);color:white;width:880px;height:880px;opacity:.38}
+footer{padding-block:30px;display:flex;justify-content:space-between;gap:20px;align-items:center;color:var(--muted);font-size:13px}
+footer .brand{color:var(--ink);font-size:19px}
+footer .mark{width:30px}
+@media(max-width:1100px){
+  :root{--gutter:4vw}
+  .ping{font-size:15px;width:300px;padding:17px;gap:12px}
+  .ping.two{width:274px}
+  .ping .meta{top:19px;right:17px}
+  .actions{gap:18px}
+  .day{grid-template-columns:39% 57%}
+  .final .orbit{left:80%}
+}
+@media(max-width:960px){
+  nav{gap:16px;font-size:14px}
+  nav a:nth-child(3){display:none}
+  .ping{width:264px;font-size:14px}
+  .ping.two{width:242px}
+  .avatar{width:36px;height:36px;font-size:16px}
+  .ping .meta{display:none}
+  .art{transform:translateX(1%)}
+  .ping.one{top:21%}
+  .ping.two{top:58%}
+  .task{grid-template-columns:54px 1fr 180px}
+  .actions .btn{font-size:15px;padding-inline:16px;gap:10px}
+  .down{font-size:14px}
+  h1{font-size:5.2vw}
+  .day{grid-template-columns:38% 58%}
+  .bubbles{padding:18px}
+  .bubble{max-width:100%}
+  .steps{max-width:80%}
+  .final .orbit{left:84%}
+  .quotes{gap:18px}
+  .quotes div+div{padding-left:18px}
+  header .btn{min-width:0}
+  .primary .btn{font-size:15px;padding-inline:16px;gap:12px}
+  .planhead span{font-size:12px;padding:4px 9px}
+}
+@media(max-width:760px){
+  :root{--gutter:5.2vw;--bar:0px;scroll-padding-bottom:90px}
+  body{font-size:16px}
+  header{height:64px;position:relative;z-index:1}
+  header .btn,.js header:not(.past) .start-link,nav,.intro .btn{display:none}
+  .brand{font-size:20px;gap:7px}
+  .mark{width:31px;height:25px}
+  header:after{content:"22 декабря 2026";font-size:14px;font-weight:500;color:var(--muted)}
+  .hero,.day,.plans,.safety,.proof{grid-template-columns:1fr}
+  .hero{padding-block:33px 24px}
+  .label{font-size:11px;gap:9px;margin-bottom:16px}
+  .label:before{width:22px}
+  h1{font-size:min(10.05vw,58px);line-height:1.07}
+  .intro>p{margin-top:18px;font-size:16px;line-height:1.45;max-width:480px}
+  .quotes{margin:23px 0 4px;gap:22px}
+  .quotes div{font-size:14px;gap:4px}
+  .quotes div+div{padding-left:22px}
+  .quotes strong{font-size:32px}
+  .actions{flex-wrap:wrap;gap:8px 18px}
+  .actions .btn{font-size:16px;min-height:52px;gap:16px}
+  .intro .actions{justify-content:flex-start}
+  .intro .down{font-size:15px;color:var(--blue)}
+  .art{transform:none;width:min(100%,440px);aspect-ratio:1.32;justify-self:center;margin:15px 0}
+  .orbit{width:90%;height:auto;inset:-8% 5% auto}
+  .ping{padding:14px;gap:10px;font-size:13px;border-radius:16px;width:250px}
+  .ping.two{width:224px;top:57%;right:1%}
+  .ping.one{top:16%;left:0}
+  .ping b{margin-bottom:2px}
+  .dock{display:flex;align-items:center;justify-content:space-between;position:fixed;bottom:0;inset-inline:0;z-index:5;padding-block:10px calc(10px + env(safe-area-inset-bottom));background:#fff;box-shadow:0 -4px 26px #1624450c;border-top:1px solid var(--line)}
+  .dock .btn{min-height:50px;font-size:15px;gap:13px;padding:0 18px}
+  .dock a:first-child{display:grid;font-size:12px;line-height:1.2;color:var(--muted);gap:3px;min-height:44px}
+  .dock strong{font-size:21px;color:var(--ink);letter-spacing:-.04em}
+  .block{padding-block:56px}
+  h2{font-size:clamp(31px,8.5vw,40px);margin-bottom:28px}
+  h3,.steps b{font-size:20px}
+  .task{grid-template-columns:40px 1fr;gap:10px 14px;align-items:start;padding-block:22px}
+  .task strong{grid-column:2;font-size:14px}
+  .box{width:40px;height:40px;border-radius:11px}
+  .task .ic{width:22px;height:22px}
+  .day{gap:28px}
+  .day h2{margin-bottom:18px}
+  .day p{font-size:16px}
+  .chat{border-radius:20px}
+  .chathead{padding:14px 16px}
+  .bubble{font-size:15px;padding:13px}
+  .bubbles{padding:13px;gap:10px}
+  th,td{font-size:14px;padding:14px 12px;line-height:1.38;overflow-wrap:anywhere;vertical-align:top}
+  th{font-size:15px}
+  th:first-child,td:first-child{width:42%}
+  td .ic,th .ic{display:none}
+  .proof{gap:14px;font-size:15px}
+  .plans{padding:0;gap:16px}
+  .features.two{grid-template-columns:1fr}
+  .plans.bundle{margin-top:30px}
+  .plans+.extras{margin-top:38px}
+  article{padding:24px 20px;border-radius:20px}
+  .primary{top:0}
+  .price{margin-top:16px}
+  .features{gap:10px;margin:18px 0 0;padding-top:18px}
+  .condition{margin-top:20px}
+  .costs{align-items:flex-start;gap:12px;margin:24px 0 38px;font-size:16px}
+  .costs>.ic{font-size:17px;margin-top:1px}
+  .extras h3{font-size:24px}
+  .extra{grid-template-columns:1fr;gap:8px;padding:22px 0}
+  .extra strong{justify-self:start;grid-row:1;color:var(--blue)}
+  .safety{gap:24px}
+  .safety li{padding-top:20px}
+  .safety .ic{margin-bottom:14px}
+  .steps{max-width:none}
+  .steps li{gap:16px;padding:18px 0}
+  .final .orbit{display:none}
+  .final .actions{gap:16px}
+  .final .btn{display:none}
+  footer{flex-direction:column;align-items:flex-start;gap:12px;padding-bottom:calc(100px + env(safe-area-inset-bottom))}
+}
+@media(max-width:490px){
+  .actions .btn{width:100%}
+  .art{margin:8px 0 0}
+}
+@media(prefers-reduced-motion:no-preference){
+  @keyframes enter{from{transform:translateY(20px);opacity:0}to{transform:none;opacity:1}}
+  @keyframes breathe{to{transform:translate(-12%,-10%);opacity:.5}}
+  @keyframes pulse{to{opacity:.5}}
+  .js h1 span,.js .ping,.js .reveal.seen,.js .sent .bubble{animation:enter .5s ease-out backwards;animation-delay:var(--delay,0ms)}
+  .js h1 span:nth-child(2){--delay:75ms}
+  .js h1 span:nth-child(3){--delay:150ms}
+  .js .one{--delay:230ms}
+  .js .two{--delay:390ms}
+  .js .reveal:not(.seen),.js .message:not(.sent) .bubble,.js tr:not(.seen) td+td:before{opacity:0}
+  .js .reveal:focus-within{opacity:1}
+  .js .writing .typing{display:block;animation:pulse .35s ease-in-out infinite alternate}
+  .js td+td:before{transition:opacity .5s ease}
+  .js .primary:before{animation:breathe 5s ease-in-out infinite alternate}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
-
-<section class="hero">
-  <div class="hero-in">
-  <div>
-  <div class="brand"><span class="mg">Mg</span> DigitAI</div>
-  <h1>Гермес<br><span>для Дмитрия</span></h1>
-  <p class="sub">Личный ИИ-ассистент финансиста в Telegram. Забирает ежедневную рутину: следит за поручениями и сроками, собирает главное из чатов, готовит черновики. Внимание остаётся на стратегических задачах.</p>
-  </div>
-  <aside class="offer">
-    <span class="tag">Личный Гермес под ключ</span>
-    <span class="price">1 500 €</span>
-    <ul><li>Сводка по рабочим чатам</li><li>Контроль поручений с подтверждением</li><li>Отчёты из Odoo в ваших срезах</li><li>Старт без Odoo: 490 €</li></ul>
-    <a class="btn" href="#price">Что входит в цену</a>
-  </aside>
-  </div>
-</section>
-
-<section class="light">
-  <div class="kicker">Что вы назвали на созвоне 21 декабря</div>
-  <h2>Четыре задачи и <em>где решается каждая</em></h2>
-  <div class="map">
-    <div class="row"><div>Разбор рабочих чатов: куда направить внимание, чтобы не читать всё самому</div><div>Личный Гермес</div></div>
-    <div class="row"><div>Контроль поручений: напомнить, отследить срок, закрыть задачу только с подтверждением из системы, а не по слову «сделано»</div><div>Личный Гермес</div></div>
-    <div class="row"><div>Отчёты в разных срезах, которые собираются сами из Odoo 19, а вы только проверяете перед отправкой</div><div>Личный Гермес под ключ</div></div>
-    <div class="row later"><div>Сводная управленческая отчётность по группе компаний</div><div><span class="mg">Mg</span> FinView · отдельно</div></div>
-  </div>
-  <p class="note">Сначала настраиваем ассистента под вас одного. Команду подключаем после того, как вы увидите результат на себе.</p>
-</section>
-
-<section id="price">
-  <div class="kicker">Цена</div>
-  <h2>Личный Гермес: <em>два варианта</em></h2>
-  <div class="grid g2">
-    <div class="card">
-      <span class="tag grey">Старт</span>
-      <span class="price">490 €</span>
-      <h3>Ассистент, чаты и поручения</h3>
-      <ul>
-        <li>Ассистент в Telegram на отдельном сервере, работает круглосуточно</li>
-        <li>Понимает голосовые, помнит ваши проекты и договорённости</li>
-        <li>Утром даёт план дня, вечером показывает, что сделано и что висит</li>
-        <li>Готовит черновики ответов и протоколы встреч</li>
-        <li>Сводка по рабочим чатам: где ждут вашего ответа, где горит срок, что можно не открывать</li>
-        <li>Контроль поручений: напоминает людям, следит за сроками, закрывает задачу только с подтверждением</li>
-        <li>Запуск за 3-5 дней, две недели сопровождения</li>
-      </ul>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<path id="logo" d="M0 30 12 0h8L8 30zm12 0L24 0h8L20 30zm12 0 10-25 5 12-5 13z"/>
+<path id="arrow" d="M5 19 19 5M6 5h13v13"/>
+<path id="check" d="m4 12 5 5L20 6"/>
+<path id="plane" d="m2 10 20-8-7 20-4-9zm9 3L22 2"/>
+<path id="report" d="M4 3v18h17M9 16v-5m5 5V5m5 11V8"/>
+<path id="chat" d="M4 4h16a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1h-9l-7 4v-4a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1ZM8 9h8m-8 4h5"/>
+<g id="sculpture" fill="none" stroke="currentColor">
+<defs><ellipse id="ring1" rx="136" ry="68" stroke-width="1.1"/></defs>
+<use href="#ring1" transform="translate(132.0 0.0) rotate(68.8)"/>
+<use href="#ring1" transform="translate(131.9 5.2) rotate(74.2)"/>
+<use href="#ring1" transform="translate(131.6 10.4) rotate(79.5)"/>
+<use href="#ring1" transform="translate(131.1 15.6) rotate(84.8)"/>
+<use href="#ring1" transform="translate(130.5 20.8) rotate(90.1)"/>
+<use href="#ring1" transform="translate(129.6 25.9) rotate(95.2)"/>
+<use href="#ring1" transform="translate(128.5 31.0) rotate(100.2)"/>
+<use href="#ring1" transform="translate(127.3 36.0) rotate(105.0)"/>
+<use href="#ring1" transform="translate(125.8 41.0) rotate(109.7)"/>
+<use href="#ring1" transform="translate(124.2 46.0) rotate(114.1)"/>
+<use href="#ring1" transform="translate(122.4 50.8) rotate(118.4)"/>
+<use href="#ring1" transform="translate(120.5 55.6) rotate(122.5)"/>
+<use href="#ring1" transform="translate(118.3 60.3) rotate(126.3)"/>
+<use href="#ring1" transform="translate(116.0 65.0) rotate(129.8)"/>
+<use href="#ring1" transform="translate(113.5 69.5) rotate(133.2)"/>
+<use href="#ring1" transform="translate(110.8 73.9) rotate(136.3)"/>
+<use href="#ring1" transform="translate(108.0 78.2) rotate(139.1)"/>
+<use href="#ring1" transform="translate(105.0 82.4) rotate(141.7)"/>
+<use href="#ring1" transform="translate(101.8 86.5) rotate(144.1)"/>
+<use href="#ring1" transform="translate(98.5 90.5) rotate(146.3)"/>
+<use href="#ring1" transform="translate(95.1 94.3) rotate(148.3)"/>
+<use href="#ring1" transform="translate(91.5 98.0) rotate(150.1)"/>
+<use href="#ring1" transform="translate(87.8 101.5) rotate(151.7)"/>
+<use href="#ring1" transform="translate(84.0 104.9) rotate(153.2)"/>
+<use href="#ring1" transform="translate(80.0 108.2) rotate(154.6)"/>
+<use href="#ring1" transform="translate(75.9 111.2) rotate(155.9)"/>
+<use href="#ring1" transform="translate(71.8 114.2) rotate(157.2)"/>
+<use href="#ring1" transform="translate(67.5 116.9) rotate(158.4)"/>
+<use href="#ring1" transform="translate(63.1 119.5) rotate(159.5)"/>
+<use href="#ring1" transform="translate(58.6 121.9) rotate(160.8)"/>
+<use href="#ring1" transform="translate(54.0 124.1) rotate(162.0)"/>
+<use href="#ring1" transform="translate(49.3 126.1) rotate(163.3)"/>
+<use href="#ring1" transform="translate(44.6 128.0) rotate(164.8)"/>
+<use href="#ring1" transform="translate(39.8 129.7) rotate(166.3)"/>
+<use href="#ring1" transform="translate(35.0 131.1) rotate(168.0)"/>
+<use href="#ring1" transform="translate(30.1 132.4) rotate(169.9)"/>
+<use href="#ring1" transform="translate(25.1 133.5) rotate(171.9)"/>
+<use href="#ring1" transform="translate(20.1 134.4) rotate(174.2)"/>
+<use href="#ring1" transform="translate(15.1 135.1) rotate(176.6)"/>
+<use href="#ring1" transform="translate(10.1 135.6) rotate(179.3)"/>
+<use href="#ring1" transform="translate(5.1 135.9) rotate(182.2)"/>
+<use href="#ring1" transform="translate(0.0 136.0) rotate(185.4)"/>
+<use href="#ring1" transform="translate(-5.1 135.9) rotate(188.8)"/>
+<use href="#ring1" transform="translate(-10.1 135.6) rotate(192.5)"/>
+<use href="#ring1" transform="translate(-15.1 135.1) rotate(196.4)"/>
+<use href="#ring1" transform="translate(-20.1 134.4) rotate(200.5)"/>
+<use href="#ring1" transform="translate(-25.1 133.5) rotate(204.8)"/>
+<use href="#ring1" transform="translate(-30.1 132.4) rotate(209.4)"/>
+<use href="#ring1" transform="translate(-35.0 131.1) rotate(214.1)"/>
+<use href="#ring1" transform="translate(-39.8 129.7) rotate(219.0)"/>
+<use href="#ring1" transform="translate(-44.6 128.0) rotate(224.0)"/>
+<use href="#ring1" transform="translate(-49.3 126.1) rotate(229.2)"/>
+<use href="#ring1" transform="translate(-54.0 124.1) rotate(234.4)"/>
+<use href="#ring1" transform="translate(-58.6 121.9) rotate(239.8)"/>
+<use href="#ring1" transform="translate(-63.1 119.5) rotate(245.2)"/>
+<use href="#ring1" transform="translate(-67.5 116.9) rotate(250.6)"/>
+<use href="#ring1" transform="translate(-71.8 114.2) rotate(255.9)"/>
+<use href="#ring1" transform="translate(-75.9 111.2) rotate(261.3)"/>
+<use href="#ring1" transform="translate(-80.0 108.2) rotate(266.6)"/>
+<use href="#ring1" transform="translate(-84.0 104.9) rotate(271.8)"/>
+<use href="#ring1" transform="translate(-87.8 101.5) rotate(276.9)"/>
+<use href="#ring1" transform="translate(-91.5 98.0) rotate(281.8)"/>
+<use href="#ring1" transform="translate(-95.1 94.3) rotate(286.6)"/>
+<use href="#ring1" transform="translate(-98.5 90.5) rotate(291.2)"/>
+<use href="#ring1" transform="translate(-101.8 86.5) rotate(295.6)"/>
+<use href="#ring1" transform="translate(-105.0 82.4) rotate(299.8)"/>
+<use href="#ring1" transform="translate(-108.0 78.2) rotate(303.8)"/>
+<use href="#ring1" transform="translate(-110.8 73.9) rotate(307.5)"/>
+<use href="#ring1" transform="translate(-113.5 69.5) rotate(311.0)"/>
+<use href="#ring1" transform="translate(-116.0 65.0) rotate(314.2)"/>
+<use href="#ring1" transform="translate(-118.3 60.3) rotate(317.2)"/>
+<use href="#ring1" transform="translate(-120.5 55.6) rotate(320.0)"/>
+<use href="#ring1" transform="translate(-122.4 50.8) rotate(322.6)"/>
+<use href="#ring1" transform="translate(-124.2 46.0) rotate(324.9)"/>
+<use href="#ring1" transform="translate(-125.8 41.0) rotate(327.0)"/>
+<use href="#ring1" transform="translate(-127.3 36.0) rotate(328.9)"/>
+<use href="#ring1" transform="translate(-128.5 31.0) rotate(330.7)"/>
+<use href="#ring1" transform="translate(-129.6 25.9) rotate(332.3)"/>
+<use href="#ring1" transform="translate(-130.5 20.8) rotate(333.7)"/>
+<use href="#ring1" transform="translate(-131.1 15.6) rotate(335.1)"/>
+<use href="#ring1" transform="translate(-131.6 10.4) rotate(336.3)"/>
+<use href="#ring1" transform="translate(-131.9 5.2) rotate(337.6)"/>
+<use href="#ring1" transform="translate(-132.0 0.0) rotate(338.8)"/>
+<use href="#ring1" transform="translate(-131.9 -5.2) rotate(339.9)"/>
+<use href="#ring1" transform="translate(-131.6 -10.4) rotate(341.2)"/>
+<use href="#ring1" transform="translate(-131.1 -15.6) rotate(342.4)"/>
+<use href="#ring1" transform="translate(-130.5 -20.8) rotate(343.8)"/>
+<use href="#ring1" transform="translate(-129.6 -25.9) rotate(345.3)"/>
+<use href="#ring1" transform="translate(-128.5 -31.0) rotate(346.8)"/>
+<use href="#ring1" transform="translate(-127.3 -36.0) rotate(348.6)"/>
+<use href="#ring1" transform="translate(-125.8 -41.0) rotate(350.5)"/>
+<use href="#ring1" transform="translate(-124.2 -46.0) rotate(352.6)"/>
+<use href="#ring1" transform="translate(-122.4 -50.8) rotate(355.0)"/>
+<use href="#ring1" transform="translate(-120.5 -55.6) rotate(357.5)"/>
+<use href="#ring1" transform="translate(-118.3 -60.3) rotate(360.3)"/>
+<use href="#ring1" transform="translate(-116.0 -65.0) rotate(363.3)"/>
+<use href="#ring1" transform="translate(-113.5 -69.5) rotate(366.5)"/>
+<use href="#ring1" transform="translate(-110.8 -73.9) rotate(370.0)"/>
+<use href="#ring1" transform="translate(-108.0 -78.2) rotate(373.8)"/>
+<use href="#ring1" transform="translate(-105.0 -82.4) rotate(377.7)"/>
+<use href="#ring1" transform="translate(-101.8 -86.5) rotate(381.9)"/>
+<use href="#ring1" transform="translate(-98.5 -90.5) rotate(386.3)"/>
+<use href="#ring1" transform="translate(-95.1 -94.3) rotate(390.9)"/>
+<use href="#ring1" transform="translate(-91.5 -98.0) rotate(395.7)"/>
+<use href="#ring1" transform="translate(-87.8 -101.5) rotate(400.6)"/>
+<use href="#ring1" transform="translate(-84.0 -104.9) rotate(405.7)"/>
+<use href="#ring1" transform="translate(-80.0 -108.2) rotate(410.9)"/>
+<use href="#ring1" transform="translate(-75.9 -111.2) rotate(416.2)"/>
+<use href="#ring1" transform="translate(-71.8 -114.2) rotate(421.6)"/>
+<use href="#ring1" transform="translate(-67.5 -116.9) rotate(427.0)"/>
+<use href="#ring1" transform="translate(-63.1 -119.5) rotate(432.4)"/>
+<use href="#ring1" transform="translate(-58.6 -121.9) rotate(437.7)"/>
+<use href="#ring1" transform="translate(-54.0 -124.1) rotate(443.1)"/>
+<use href="#ring1" transform="translate(-49.3 -126.1) rotate(448.3)"/>
+<use href="#ring1" transform="translate(-44.6 -128.0) rotate(453.5)"/>
+<use href="#ring1" transform="translate(-39.8 -129.7) rotate(458.5)"/>
+<use href="#ring1" transform="translate(-35.0 -131.1) rotate(463.4)"/>
+<use href="#ring1" transform="translate(-30.1 -132.4) rotate(468.1)"/>
+<use href="#ring1" transform="translate(-25.1 -133.5) rotate(472.7)"/>
+<use href="#ring1" transform="translate(-20.1 -134.4) rotate(477.0)"/>
+<use href="#ring1" transform="translate(-15.1 -135.1) rotate(481.1)"/>
+<use href="#ring1" transform="translate(-10.1 -135.6) rotate(485.0)"/>
+<use href="#ring1" transform="translate(-5.1 -135.9) rotate(488.7)"/>
+<use href="#ring1" transform="translate(-0.0 -136.0) rotate(492.1)"/>
+<use href="#ring1" transform="translate(5.1 -135.9) rotate(495.3)"/>
+<use href="#ring1" transform="translate(10.1 -135.6) rotate(498.2)"/>
+<use href="#ring1" transform="translate(15.1 -135.1) rotate(500.9)"/>
+<use href="#ring1" transform="translate(20.1 -134.4) rotate(503.4)"/>
+<use href="#ring1" transform="translate(25.1 -133.5) rotate(505.6)"/>
+<use href="#ring1" transform="translate(30.1 -132.4) rotate(507.7)"/>
+<use href="#ring1" transform="translate(35.0 -131.1) rotate(509.5)"/>
+<use href="#ring1" transform="translate(39.8 -129.7) rotate(511.2)"/>
+<use href="#ring1" transform="translate(44.6 -128.0) rotate(512.8)"/>
+<use href="#ring1" transform="translate(49.3 -126.1) rotate(514.2)"/>
+<use href="#ring1" transform="translate(54.0 -124.1) rotate(515.5)"/>
+<use href="#ring1" transform="translate(58.6 -121.9) rotate(516.8)"/>
+<use href="#ring1" transform="translate(63.1 -119.5) rotate(518.0)"/>
+<use href="#ring1" transform="translate(67.5 -116.9) rotate(519.2)"/>
+<use href="#ring1" transform="translate(71.8 -114.2) rotate(520.3)"/>
+<use href="#ring1" transform="translate(75.9 -111.2) rotate(521.6)"/>
+<use href="#ring1" transform="translate(80.0 -108.2) rotate(522.9)"/>
+<use href="#ring1" transform="translate(84.0 -104.9) rotate(524.3)"/>
+<use href="#ring1" transform="translate(87.8 -101.5) rotate(525.8)"/>
+<use href="#ring1" transform="translate(91.5 -98.0) rotate(527.4)"/>
+<use href="#ring1" transform="translate(95.1 -94.3) rotate(529.2)"/>
+<use href="#ring1" transform="translate(98.5 -90.5) rotate(531.2)"/>
+<use href="#ring1" transform="translate(101.8 -86.5) rotate(533.4)"/>
+<use href="#ring1" transform="translate(105.0 -82.4) rotate(535.8)"/>
+<use href="#ring1" transform="translate(108.0 -78.2) rotate(538.4)"/>
+<use href="#ring1" transform="translate(110.8 -73.9) rotate(541.2)"/>
+<use href="#ring1" transform="translate(113.5 -69.5) rotate(544.3)"/>
+<use href="#ring1" transform="translate(116.0 -65.0) rotate(547.7)"/>
+<use href="#ring1" transform="translate(118.3 -60.3) rotate(551.2)"/>
+<use href="#ring1" transform="translate(120.5 -55.6) rotate(555.1)"/>
+<use href="#ring1" transform="translate(122.4 -50.8) rotate(559.1)"/>
+<use href="#ring1" transform="translate(124.2 -46.0) rotate(563.4)"/>
+<use href="#ring1" transform="translate(125.8 -41.0) rotate(567.8)"/>
+<use href="#ring1" transform="translate(127.3 -36.0) rotate(572.5)"/>
+<use href="#ring1" transform="translate(128.5 -31.0) rotate(577.3)"/>
+<use href="#ring1" transform="translate(129.6 -25.9) rotate(582.3)"/>
+<use href="#ring1" transform="translate(130.5 -20.8) rotate(587.4)"/>
+<use href="#ring1" transform="translate(131.1 -15.6) rotate(592.7)"/>
+<use href="#ring1" transform="translate(131.6 -10.4) rotate(598.0)"/>
+<use href="#ring1" transform="translate(131.9 -5.2) rotate(603.4)"/>
+</g>
+</defs>
+</svg>
+<header class="wrap">
+  <div class="brand"><svg class="mark" viewBox="0 0 39 30" aria-hidden="true"><use href="#logo"/></svg>Mg DigitAI</div>
+  <nav aria-label="По разделам">
+    <a href="#tasks">Задачи</a><a href="#day">Как работает</a><a href="#compare">Сравнение</a><a href="#price">Стоимость</a>
+  </nav>
+  <a class="btn start-link" href="#start">Как начать <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></a>
+  <a class="btn booking" href="https://calendar.app.google/3YZYQWPKHxS8Xtwp9">Созвон со Стасом <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#arrow"/></svg></a>
+</header>
+<main>
+<section class="hero wrap">
+  <div class="intro">
+    <div class="label">ИИ Контур для финансиста</div>
+    <h1><span>Чаты, поручения</span><span>и отчёты из ERP</span><span><em>в вашем Telegram</em></span></h1>
+    <p>Личный ИИ-ассистент собирает главное из рабочих чатов, следит за сроками и готовит отчёты. Вы проверяете их перед отправкой.</p>
+    <div class="quotes">
+      <div><strong id="total">490 €</strong>Базовый контур</div>
+      <div><strong>1 500 €</strong>Всё вместе со скидкой</div>
     </div>
-    <div class="card hl">
-      <span class="tag">Под ключ · всё вместе</span>
-      <span class="price">1 500 €</span>
-      <h3>Всё из «Старта» плюс отчёты из Odoo</h3>
-      <ul>
-        <li>Гермес подключается к Odoo и забирает данные сам</li>
-        <li>Собирает отчёты в нужных вам срезах, вы проверяете перед отправкой</li>
-        <li>Состав первых отчётов согласуем на старте</li>
-        <li>Условие: ваш тариф Odoo открывает доступ к данным по API</li>
-      </ul>
+    <div class="actions">
+      <a class="btn" href="https://calendar.app.google/3YZYQWPKHxS8Xtwp9">Созвон со Стасом <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#arrow"/></svg></a>
+      <a class="link down" href="#price">Что входит в цену <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></a>
     </div>
   </div>
-  <p class="note">Обе цены разовые, это не подписка. <b>Отдельно, напрямую поставщикам, оплачиваются:</b> модель ИИ (обычно 100-200 $ в месяц) и сервер (от 10 € в месяц).</p>
-
-  <div class="map" style="margin-top:2.4rem">
-    <div class="row"><div><b>Гермес для команды.</b> Ассистент каждому, до 5 человек, общая база знаний компании, один командный процесс под ключ. Запуск за 7-10 дней, месяц сопровождения.</div><div>990 €</div></div>
-    <div class="row"><div><b><span class="mg">Mg</span> FinView.</b> Сводная управленческая отчётность по всей группе компаний. Цена действует с момента подключения ваших данных, сейчас открыт показ на учебной группе.</div><div>7 000 $ в год</div></div>
+  <div class="art" aria-hidden="true">
+    <svg class="orbit" viewBox="-300 -300 600 600"><use href="#sculpture"/></svg>
+    <div class="ping one"><div class="avatar"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#plane"/></svg></div><div><b>Гермес</b>В рабочем чате ждут вашего ответа.</div><span class="meta">Telegram</span></div>
+    <div class="ping two"><div class="avatar"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#report"/></svg></div><div><b>Отчёт из ERP</b>Собрал данные. Можно проверять.</div></div>
   </div>
 </section>
-
-<section class="light">
-  <div class="kicker">Для команды: в чём разница</div>
-  <h2>Это не чат с ИИ. Это <em>сотрудник для задач</em></h2>
-  <p class="lead">Настроить себе чат с нейросетью можно за полминуты. Гермес делает другую работу.</p>
-  <div class="vs">
-    <div class="h">Обычный чат с ИИ</div><div class="h b">Гермес</div>
-    <div>Живёт в ноутбуке или аккаунте одного человека</div><div class="r">Живёт на сервере круглосуточно, работает с вами в Telegram</div>
-    <div>Ждёт, пока вы спросите</div><div class="r">Приходит сам, по расписанию: утренний план, напоминания, вечерний итог</div>
-    <div>Каждый раз объясняете всё заново</div><div class="r">Помнит проекты и договорённости, после сложной задачи записывает себе навык</div>
-    <div>Привязан к одному поставщику ИИ</div><div class="r">Работает с разными моделями, модель меняется одной командой</div>
-    <div>Один человек, одна память</div><div class="r">У каждого сотрудника свой ассистент, база знаний компании общая</div>
-  </div>
-  <p class="note">Мы сами работаем на Гермесе с сентября 2026 года. Один из наших ассистентов собирает заявки из 52 чатов. Гермес собран на открытом движке Hermes Agent (Nous Research, лицензия MIT), мы настраиваем его под ваши задачи и сопровождаем запуск.</p>
-</section>
-
-<section class="dark">
-  <div class="kicker">Данные и безопасность</div>
-  <h2>Ваши данные остаются <em>у вас</em></h2>
-  <div class="grid g2">
-    <div class="card"><span class="n">01</span><h3>Свой сервер</h3><p>Ассистент работает на отдельном сервере в Германии. Сервер и модель вы оплачиваете напрямую, без нас как посредника.</p></div>
-    <div class="card"><span class="n">02</span><h3>Не зависит от одной нейросети</h3><p>Для вас ставим модель DeepSeek: она работает там, где вы находитесь. Поставщика можно сменить, память и настройки остаются на сервере.</p></div>
-    <div class="card"><span class="n">03</span><h3>Наружу только после «да»</h3><p>Сообщения людям ассистент сначала показывает вам и отправляет после вашего подтверждения.</p></div>
-    <div class="card"><span class="n">04</span><h3>Слушает только вас</h3><p>Бот отвечает только разрешённым аккаунтам Telegram. Перед сдачей проверяем его на ваших задачах.</p></div>
-  </div>
-</section>
-
-<section>
-  <div class="kicker">Дальше</div>
-  <h2>Следующие шаги, <em>когда будете готовы</em></h2>
-  <div class="grid g2">
-    <div class="card">
-      <span class="tag"><span class="mg">Mg</span> FinView</span>
-      <h3>Отчётность по группе компаний</h3>
-      <ul>
-        <li>Показ открыт уже сейчас, на учебной группе компаний</li>
-        <li>Для входа нужны имя, почта и компания</li>
-        <li>Подключение к вашим данным обсуждаем после того, как посмотрите</li>
-      </ul>
-      <a class="btn out" href="https://finview.maizongroup.com/demo" style="margin-top:1.1rem;padding:.75rem 1.2rem">Открыть показ</a>
-    </div>
-    <div class="card">
-      <span class="tag grey">Команда</span>
-      <h3>Гермес для команды</h3>
-      <ul>
-        <li>Подключаем после того, как ассистент заработал у вас</li>
-        <li>У каждого свой ассистент и свой уровень доступа</li>
-        <li>База знаний компании общая</li>
-        <li>Кому из коллег интересно, покажем на отдельном созвоне</li>
-      </ul>
-    </div>
-  </div>
-</section>
-
-<section class="blue" id="start">
-  <div class="kicker">Как стартуем</div>
-  <h2>От вас три ответа</h2>
-  <ul class="steps">
-    <li><span class="t">01</span><div>Какой вариант берём<small>Старт за 490 € или под ключ за 1 500 €, вместе с отчётами из Odoo.</small></div></li>
-    <li><span class="t">02</span><div>Ваш аккаунт Telegram и список рабочих чатов<small>По ним настраиваем ассистента. Срок запуска 3-5 дней считается с этого момента.</small></div></li>
-    <li><span class="t">03</span><div>Два вопроса про Odoo<small>Какой у вас тариф и где стоит система: в облаке Odoo или на своём сервере.</small></div></li>
+<section class="block soft wrap" id="tasks">
+  <div class="label reveal">Задачи финансиста</div>
+  <h2 class="reveal">Четыре задачи, <em>которые забирает контур</em></h2>
+  <ul>
+    <li class="task reveal">
+      <div class="box"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#chat"/></svg></div>
+      <div><h3>Какие чаты открыть в первую очередь?</h3><p>Гермес покажет, где ждут вашего ответа, где горит срок и какие обсуждения можно пропустить.</p></div>
+      <strong>Базовый контур</strong>
+    </li>
+    <li class="task reveal">
+      <div class="box"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg></div>
+      <div><h3>Как проверить, что поручение выполнено?</h3><p>Ассистент следит за сроком и напоминает исполнителю. Чтобы закрыть задачу, нужно подтверждение из системы. Одного «сделано» мало.</p></div>
+      <strong>Базовый контур</strong>
+    </li>
+    <li class="task reveal">
+      <div class="box"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#report"/></svg></div>
+      <div><h3>Кто соберёт отчёты из учётной системы?</h3><p>Гермес сам забирает данные и собирает отчёты в нужных вам срезах. Вы проверяете результат перед отправкой.</p></div>
+      <strong>Дополнительный блок</strong>
+    </li>
+    <li class="task reveal">
+      <div class="box"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m2 7 10-5 10 5-10 5zm0 5 10 5 10-5M2 17l10 5 10-5"/></svg></div>
+      <div><h3>Как увидеть всю группу компаний?</h3><p>Сводную управленческую отчётность по группе компаний собирает Mg FinView. Его можно посмотреть на учебных данных.</p></div>
+      <strong>Mg FinView · отдельно</strong>
+    </li>
   </ul>
-  <a class="btn" href="https://calendar.app.google/3YZYQWPKHxS8Xtwp9">Созвон со Стасом</a>
-  <p class="note">Или напишите Стасу в Telegram, как удобнее.</p>
+  <p class="tail">Сначала настраиваем ассистента под вас одного. Команду подключаем после того, как вы увидите результат на себе.</p>
 </section>
-
-<footer>
-  <p><span class="mg">Mg</span> DigitAI · предложение подготовлено по итогам созвона 21.12.2026, данные на 22.12.2026. Цены в евро. Не является публичной офертой.</p>
+<section class="day block wrap" id="day">
+  <div class="reveal">
+    <div class="label">Пример переписки</div>
+    <h2>Рабочий день <em>с&nbsp;Гермесом</em></h2>
+    <p>Утром вы видите план, днём подтверждаете напоминания, вечером проверяете, что осталось открытым.</p>
+  </div>
+  <div class="chat">
+    <div class="chathead"><div class="avatar"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#plane"/></svg></div><div><b>Гермес</b><small>Личный ассистент в Telegram</small></div><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#chat"/></svg></div>
+    <ol class="bubbles">
+      <li class="message"><div class="bubble"><b>Утро · План дня</b>Доброе утро. Сегодня нужно проверить отчёт из учётной системы и уточнить, выполнено ли поручение.</div></li>
+      <li class="message"><div class="bubble"><b>Утро · Сводка по чатам</b>В рабочем чате ждут вашего ответа по отчёту. Черновик ответа готов.</div></li>
+      <li class="message"><div class="bubble"><b>День · Срок поручения</b>Исполнитель написал «сделано», но в системе пока нет подтверждения. Отправить ему напоминание?</div></li>
+      <li class="message"><div class="bubble"><b>Вечер · Итоги</b>Отчёт из учётной системы собрал в нужных вам срезах. Можно проверять. Поручение осталось открытым до подтверждения.</div></li>
+    </ol>
+  </div>
+</section>
+<section class="block wrap" id="compare">
+  <div class="label reveal">Сравнение для команды</div>
+  <h2 class="reveal">Чем Гермес отличается <em>от чата с ИИ?</em></h2>
+  <table>
+    <thead><tr><th scope="col">Обычный чат с ИИ</th><th scope="col"><div><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#plane"/></svg> Гермес</div></th></tr></thead>
+    <tbody>
+      <tr><td>Ждёт, пока вы спросите</td><td><div><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#check"/></svg> Сам присылает план, напоминания и итоги дня по расписанию</div></td></tr>
+      <tr><td>Работает на ноутбуке или в личном аккаунте</td><td><div><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#check"/></svg> Работает на сервере круглосуточно, общается с вами в Telegram</div></td></tr>
+      <tr><td>Каждый раз объясняете задачу заново</td><td><div><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#check"/></svg> Помнит проекты и договорённости, после сложной задачи записывает себе навык</div></td></tr>
+      <tr><td>Привязан к одному поставщику ИИ</td><td><div><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#check"/></svg> Работает с разными моделями, модель меняется одной командой</div></td></tr>
+      <tr><td>Один человек, одна память</td><td><div><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#check"/></svg> При подключении команды у каждого свой ассистент, а база знаний компании общая</div></td></tr>
+    </tbody>
+  </table>
+  <div class="proof">
+    <p><b>Мы сами работаем на Гермесе с сентября 2026 года.</b> Один из наших ассистентов собирает заявки из 52 чатов.</p>
+    <p>В основе Гермеса открытый движок Hermes Agent (Nous Research, лицензия MIT). Мы настраиваем его под ваши задачи и сопровождаем запуск.</p>
+  </div>
+</section>
+<section id="price" class="block soft wrap">
+  <div class="label reveal">Стоимость настройки</div>
+  <h2 class="reveal">Базовый контур <em>за 490 €</em></h2>
+  <div class="plans solo">
+    <article class="reveal">
+      <div class="planhead"><h3>ИИ Контур для финансиста</h3></div>
+      <div class="price">490 €</div>
+      <p class="subtitle">Ассистент, чаты и поручения</p>
+      <ul class="features two">
+        <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#check"/></svg> Ассистент в Telegram на отдельном сервере, работает круглосуточно</li>
+        <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#check"/></svg> Понимает голосовые, помнит ваши проекты и договорённости</li>
+        <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#check"/></svg> Утром даёт план дня, вечером показывает, что сделано и что висит</li>
+        <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#check"/></svg> Готовит черновики ответов и протоколы встреч</li>
+        <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#check"/></svg> Сводка по рабочим чатам: где ждут вашего ответа, где горит срок, что можно не открывать</li>
+        <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#check"/></svg> Контроль поручений: напоминает людям, следит за сроками, закрывает задачу только с подтверждением</li>
+        <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#check"/></svg> Запуск за 3-5 дней, две недели сопровождения</li>
+      </ul>
+    </article>
+  </div>
+  <div class="extras">
+    <h3>Дополнительные блоки</h3>
+    <div class="extra reveal">
+      <div><h4>Отчёты из учётной системы</h4>
+        <p>Контур подключается к вашей системе, например Odoo, и сам забирает данные. Собирает отчёты в нужных вам срезах, вы проверяете перед отправкой.</p>
+        <p>Состав первых отчётов согласуем на старте. Условие: система открывает доступ к данным по API.</p>
+      </div>
+      <strong>+ 1 200 €</strong>
+    </div>
+    <div class="extra reveal">
+      <div><h4>Контур для команды</h4>
+        <p>Ассистент каждому, до 5 человек, общая база знаний компании, один командный процесс под ключ. Запуск за 7-10 дней, месяц сопровождения.</p>
+        <p>Подключаем после того, как ассистент заработал у вас. У каждого свой уровень доступа.</p>
+      </div>
+      <strong>+ 990 €</strong>
+    </div>
+    <div class="extra reveal">
+      <div><h4>Интеграции с вашими системами</h4>
+        <p>Почта, календарь, CRM и другие рабочие системы. Подключаем по вашему списку.</p>
+      </div>
+      <strong>по задаче</strong>
+    </div>
+  </div>
+  <div class="plans solo bundle">
+    <article class="primary reveal">
+      <div class="planhead"><h3>Всё вместе</h3><span>Выгода 1 180 €</span></div>
+      <div class="price">1 500 € <s>2 680 €</s></div>
+      <p class="subtitle">Базовый контур, отчёты, команда и интеграции одной ценой</p>
+      <ul class="features two">
+        <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#check"/></svg> Базовый контур: ассистент, чаты и поручения</li>
+        <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#check"/></svg> Отчёты из учётной системы в нужных вам срезах</li>
+        <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#check"/></svg> Контур для команды до 5 человек</li>
+        <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#check"/></svg> Интеграции с вашими рабочими системами, состав согласуем на старте</li>
+      </ul>
+      <a class="btn" href="#start">Что нужно для старта <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></a>
+    </article>
+  </div>
+  <div class="costs">
+    <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.5"/></svg>
+    <p>Все цены разовые, это не подписка. <b>Отдельно, напрямую поставщикам, оплачиваются:</b> модель ИИ (обычно <b>100-200 $ в месяц</b>) и сервер (<b>от 10 € в месяц</b>).</p>
+  </div>
+  <div class="extras">
+    <h3>Отдельный продукт</h3>
+    <div class="extra">
+      <div><h4>Mg FinView</h4>
+        <p>Сводная управленческая отчётность по всей группе компаний. Цена действует с момента подключения ваших данных, сейчас открыт показ на учебной группе.</p>
+        <p>Для входа нужны имя, почта и компания. Подключение к вашим данным обсуждаем после того, как посмотрите.</p>
+        <a class="link" href="https://finview.maizongroup.com/demo">Открыть показ Mg FinView <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#arrow"/></svg></a>
+      </div>
+      <strong>7 000 $ в год</strong>
+    </div>
+  </div>
+</section>
+<section class="block wrap">
+  <div class="label reveal">Данные и безопасность</div>
+  <h2 class="reveal">Кто имеет доступ <em>к вашим данным?</em></h2>
+  <ul class="safety">
+    <li class="reveal"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="7" rx="2"/><rect x="3" y="14" width="18" height="7" rx="2"/><path d="M7 6.5h2m-2 11h2"/></svg><h3>Свой сервер</h3><p>Ассистент работает на отдельном сервере в Германии. Сервер и модель вы оплачиваете напрямую, без нас как посредника.</p></li>
+    <li class="reveal"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h17m-4-4 4 4-4 4M21 17H4m4-4-4 4 4 4"/></svg><h3>Модель можно сменить</h3><p>Модель подбираем так, чтобы она работала там, где вы находитесь. Поставщика можно сменить, память и настройки остаются на сервере.</p></li>
+    <li class="reveal"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#plane"/></svg><h3>Вы подтверждаете отправку</h3><p>Сообщения людям ассистент сначала показывает вам и отправляет после вашего подтверждения.</p></li>
+    <li class="reveal"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M7 10V7a5 5 0 0 1 10 0v3m-5 5v2"/></svg><h3>Только разрешённые аккаунты</h3><p>Бот отвечает только разрешённым аккаунтам Telegram. Перед сдачей проверяем его на ваших задачах.</p></li>
+  </ul>
+</section>
+<section class="block wrap final" id="start">
+  <svg class="orbit" viewBox="-300 -300 600 600" aria-hidden="true"><use href="#sculpture"/></svg>
+  <div class="label reveal">Как стартуем</div>
+  <h2 class="reveal">От вас три ответа</h2>
+  <ol class="steps">
+    <li class="reveal"><span>01</span><div><b>Какой вариант берём?</b><p>Базовый контур за 490 €, отдельные блоки или всё вместе за 1 500 €.</p></div></li>
+    <li class="reveal"><span>02</span><div><b>Ваш аккаунт Telegram и список рабочих чатов</b><p>По ним настраиваем ассистента. Срок запуска 3-5 дней считается с этого момента.</p></div></li>
+    <li class="reveal"><span>03</span><div><b>Два вопроса про учётную систему</b><p>Какая у вас система и тариф, и где она стоит: в облаке или на своём сервере.</p></div></li>
+  </ol>
+  <div class="actions">
+    <a class="btn" href="https://calendar.app.google/3YZYQWPKHxS8Xtwp9">Созвон со Стасом <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#arrow"/></svg></a>
+    <p>Или напишите Стасу в Telegram, какой вариант берёте.</p>
+  </div>
+</section>
+</main>
+<footer class="wrap">
+  <div class="brand"><svg class="mark" viewBox="0 0 39 30" aria-hidden="true"><use href="#logo"/></svg>Mg DigitAI</div>
+  <p>Данные на 22.12.2026. Цены в евро, Mg FinView в долларах. Не является публичной офертой.</p>
 </footer>
-
-</body></html>
+<div class="dock wrap">
+  <a href="#price"><strong>490 €</strong>Базовый контур</a>
+  <a class="btn" href="https://calendar.app.google/3YZYQWPKHxS8Xtwp9">Созвон со Стасом <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#arrow"/></svg></a>
+</div>
+<script>
+(() => {
+  if (!('IntersectionObserver' in window)) return;
+  const $ = sel => document.querySelector(sel);
+  const root = document.documentElement;
+  const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  const total = $('#total');
+  const end = total.textContent;
+  const hero = $('.intro .btn');
+  new IntersectionObserver(([entry]) => {
+    $('header').classList.toggle('past', entry.boundingClientRect.top < 76);
+  }, {threshold:1, rootMargin:'-76px 0px 0px'}).observe(hero);
+  if (motion.matches) return;
+  const stop = () => {
+    root.classList.remove('js');
+    total.textContent = end;
+  };
+  motion.addEventListener('change', stop);
+  const observer = new IntersectionObserver(entries => {
+    let count = 0;
+    for (const {target, isIntersecting} of entries) {
+      if (!isIntersecting) continue;
+      observer.unobserve(target);
+      if (target.matches('.message')) {
+        const delay = Math.max(0, next - performance.now());
+        next = performance.now() + delay + 840;
+        setTimeout(() => target.classList.add('writing'), delay);
+        setTimeout(() => {
+          target.classList.remove('writing');
+          target.classList.add('sent');
+        }, delay + 500);
+      } else {
+        target.style.setProperty('--delay', count++ * 75 + 'ms');
+        target.classList.add('seen');
+      }
+    }
+  }, {threshold:.06});
+  let next = 0;
+  document.querySelectorAll('.message').forEach(el => {
+    const typing = document.createElement('span');
+    typing.className = 'typing';
+    typing.setAttribute('aria-hidden', 'true');
+    typing.textContent = 'Гермес печатает...';
+    el.append(typing);
+  });
+  document.querySelectorAll('.reveal, tbody tr, .message').forEach(el => observer.observe(el));
+  root.classList.add('js');
+  const start = performance.now();
+  function tick(now) {
+    if (motion.matches || !root.classList.contains('js')) return stop();
+    const t = Math.min(1, Math.max(0,(now-start)/650));
+    const value = Math.round(490*(1-(1-t)**3));
+    total.textContent = t === 1 ? end : String(value).replace(/^(\d)(\d{3})$/, '$1 $2') + ' €';
+    if (t < 1) requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+})();
+</script>
+</body>
+</html>
